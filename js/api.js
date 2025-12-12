@@ -68,14 +68,14 @@ async function getAllStudents(includeInactive = false) {
         ? `${CONFIG.ENDPOINTS.STUDENTS}?include_inactive=true`
         : CONFIG.ENDPOINTS.STUDENTS;
     
-    console.log(`🔍 Solicitando estudiantes (incluir inactivos: ${includeInactive})`);
+    console.log(`Solicitando estudiantes (incluir inactivos: ${includeInactive})`);
     console.log(`   Endpoint: ${CONFIG.API_URL}${endpoint}`);
     
     const result = await apiRequest(endpoint);
     
     // Debug: Verificar qué devuelve el backend
     if (result.success && result.data) {
-        console.log('📊 Respuesta del backend:', result.data);
+        console.log('Respuesta del backend:', result.data);
         const students = result.data.data || [];
         
         // Contar usando comparación flexible
@@ -86,7 +86,7 @@ async function getAllStudents(includeInactive = false) {
         
         // Debug: Mostrar tipo de datos
         if (students.length > 0) {
-            console.log(`   🔍 Tipo de 'active' del primer estudiante: ${typeof students[0].active} = ${students[0].active}`);
+            console.log(`   Tipo de 'active' del primer estudiante: ${typeof students[0].active} = ${students[0].active}`);
         }
     }
     
@@ -251,14 +251,14 @@ async function getAllUsers(includeInactive = false) {
         endpoint = `${CONFIG.ENDPOINTS.USERS}?include_inactive=true`;
     }
     
-    console.log(`🔍 Solicitando usuarios (incluir inactivos: ${includeInactive})`);
+    console.log(`Solicitando usuarios (incluir inactivos: ${includeInactive})`);
     console.log(`   Endpoint: ${CONFIG.API_URL}${endpoint}`);
     
     const result = await apiRequest(endpoint);
     
     // Debug: Verificar qué devuelve el backend
     if (result.success && result.data) {
-        console.log('📊 Respuesta del backend:', result.data);
+        console.log('Respuesta del backend:', result.data);
         const users = result.data.data || [];
         
         // Contar usando comparación flexible para manejar tanto 0/1 como true/false
@@ -269,13 +269,13 @@ async function getAllUsers(includeInactive = false) {
         
         // Debug: Mostrar tipos de datos del primer usuario
         if (users.length > 0) {
-            console.log(`   🔍 Tipo de 'active' del primer usuario: ${typeof users[0].active} = ${users[0].active}`);
+            console.log(`   Tipo de 'active' del primer usuario: ${typeof users[0].active} = ${users[0].active}`);
         }
         
         // Si pedimos incluir inactivos pero no hay ninguno, mostrar advertencia
         if (includeInactive && inactivos === 0 && users.length > 0) {
-            console.warn('⚠️ ADVERTENCIA: Se solicitaron usuarios inactivos pero el backend no devolvió ninguno.');
-            console.warn('⚠️ Posibles causas:');
+            console.warn('ADVERTENCIA: Se solicitaron usuarios inactivos pero el backend no devolvió ninguno.');
+            console.warn('Posibles causas:');
             console.warn('   1. El backend no soporta el parámetro include_inactive=true');
             console.warn('   2. El backend está filtrando solo usuarios activos');
             console.warn('   3. No existen usuarios inactivos en la base de datos');

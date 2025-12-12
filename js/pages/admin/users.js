@@ -8,7 +8,7 @@ let reactivateUserData = null; // Para guardar datos durante reactivación
 
 // Verificar permisos y cargar datos
 document.addEventListener('DOMContentLoaded', async function() {
-    console.log('🚀 Inicializando gestión de usuarios...');
+    console.log('Inicializando gestión de usuarios...');
     
     // Solo Admin puede acceder
     if (!requireRole([CONFIG.ROLES.ADMIN])) return;
@@ -19,7 +19,7 @@ document.addEventListener('DOMContentLoaded', async function() {
     await loadUsers();
     setupFilters();
     
-    console.log('✅ Gestión de usuarios inicializada');
+    console.log(' Gestión de usuarios inicializada');
 });
 
 /**
@@ -28,29 +28,29 @@ document.addEventListener('DOMContentLoaded', async function() {
 async function loadUsers() {
     const tbody = document.getElementById('usersTable');
     
-    console.log('📋 Cargando usuarios...');
+    console.log('Cargando usuarios...');
     
     try {
         // Usar getAllUsers de api.js con parámetro para incluir inactivos
         const result = await getAllUsers(true); // true = incluir inactivos
         
-        console.log('📊 Respuesta de usuarios:', result);
+        console.log(' Respuesta de usuarios:', result);
         
         if (result.success && result.data) {
             // Guardar TODOS los usuarios (activos e inactivos)
             allUsers = result.data.data || [];
             
-            console.log(`✅ ${allUsers.length} usuarios cargados (Total)`);
+            console.log(` ${allUsers.length} usuarios cargados (Total)`);
             
             // Contar activos e inactivos para debug (maneja tanto booleanos como números)
             const activos = allUsers.filter(u => u.active === true || u.active === 1).length;
             const inactivos = allUsers.filter(u => u.active === false || u.active === 0).length;
-            console.log(`   📊 Activos: ${activos} | Inactivos: ${inactivos}`);
+            console.log(`    Activos: ${activos} | Inactivos: ${inactivos}`);
             
             // Aplicar filtros actuales (por si había alguno seleccionado)
             applyFilters();
         } else {
-            console.error('❌ Error en respuesta:', result);
+            console.error(' Error en respuesta:', result);
             tbody.innerHTML = `
                 <tr>
                     <td colspan="6" class="text-center text-danger">
@@ -62,7 +62,7 @@ async function loadUsers() {
         }
         
     } catch (error) {
-        console.error('❌ Error cargando usuarios:', error);
+        console.error(' Error cargando usuarios:', error);
         tbody.innerHTML = `
             <tr>
                 <td colspan="6" class="text-center text-danger">
@@ -92,7 +92,7 @@ function renderUsers(users) {
         return;
     }
     
-    console.log(`🎨 Renderizando ${users.length} usuarios en la tabla`);
+    console.log(`Renderizando ${users.length} usuarios en la tabla`);
     
     tbody.innerHTML = users.map(user => `
         <tr>
@@ -149,12 +149,12 @@ function setupFilters() {
     });
     
     roleFilter.addEventListener('change', function() {
-        console.log('🔄 Filtro de rol cambiado a:', this.value);
+        console.log(' Filtro de rol cambiado a:', this.value);
         applyFilters();
     });
     
     statusFilter.addEventListener('change', function() {
-        console.log('🔄 Filtro de estado cambiado a:', this.value);
+        console.log(' Filtro de estado cambiado a:', this.value);
         applyFilters();
     });
 }
@@ -167,7 +167,7 @@ function applyFilters() {
     const roleFilter = document.getElementById('roleFilter').value;
     const statusFilter = document.getElementById('statusFilter').value;
     
-    console.log('🔍 Aplicando filtros:', {
+    console.log(' Aplicando filtros:', {
         busqueda: searchTerm || '(ninguna)',
         rol: roleFilter || '(todos)',
         estado: statusFilter || '(todos)'
@@ -175,7 +175,7 @@ function applyFilters() {
     
     let filtered = [...allUsers]; // Crear copia del array
     
-    console.log(`📊 Usuarios antes de filtrar: ${filtered.length}`);
+    console.log(` Usuarios antes de filtrar: ${filtered.length}`);
     
     // Filtro de búsqueda
     if (searchTerm) {
@@ -184,27 +184,27 @@ function applyFilters() {
             u.full_name.toLowerCase().includes(searchTerm) ||
             (u.email && u.email.toLowerCase().includes(searchTerm))
         );
-        console.log(`   ✅ Después de filtro de búsqueda: ${filtered.length}`);
+        console.log(`    Después de filtro de búsqueda: ${filtered.length}`);
     }
     
     // Filtro de rol
     if (roleFilter) {
         filtered = filtered.filter(u => u.role_id === parseInt(roleFilter));
-        console.log(`   ✅ Después de filtro de rol: ${filtered.length}`);
+        console.log(`    Después de filtro de rol: ${filtered.length}`);
     }
     
     // Filtro de estado
     if (statusFilter === 'active') {
         // Comparar con == para aceptar tanto true como 1
         filtered = filtered.filter(u => u.active == true || u.active === 1);
-        console.log(`   ✅ Después de filtro activos: ${filtered.length}`);
+        console.log(`    Después de filtro activos: ${filtered.length}`);
     } else if (statusFilter === 'inactive') {
         // Comparar con == para aceptar tanto false como 0
         filtered = filtered.filter(u => u.active == false || u.active === 0);
-        console.log(`   ✅ Después de filtro inactivos: ${filtered.length}`);
+        console.log(`    Después de filtro inactivos: ${filtered.length}`);
     }
     
-    console.log(`📊 Usuarios después de todos los filtros: ${filtered.length}`);
+    console.log(` Usuarios después de todos los filtros: ${filtered.length}`);
     
     renderUsers(filtered);
 }
@@ -273,13 +273,13 @@ async function saveUser(event) {
     if (!editingUserId) {
         const password = document.getElementById('password').value;
         if (password.length < 6) {
-            showToast('⚠️ La contraseña debe tener al menos 6 caracteres', 'error');
+            showToast(' La contraseña debe tener al menos 6 caracteres', 'error');
             return;
         }
         data.password = password;
     }
     
-    console.log('💾 Guardando usuario:', data);
+    console.log(' Guardando usuario:', data);
     
     try {
         let result;
@@ -295,7 +295,7 @@ async function saveUser(event) {
             );
             
             if (existingUser) {
-                console.log('⚠️ Usuario inactivo encontrado:', existingUser);
+                console.log(' Usuario inactivo encontrado:', existingUser);
                 
                 // Guardar datos para reactivación
                 reactivateUserData = {
@@ -312,30 +312,30 @@ async function saveUser(event) {
             result = await createUser(data);
         }
         
-        console.log('📊 Respuesta:', result);
+        console.log(' Respuesta:', result);
         
         if (result.success) {
             const message = editingUserId ? 
-                '✅ Usuario actualizado exitosamente' : 
-                '✅ Usuario creado exitosamente';
+                ' Usuario actualizado exitosamente' : 
+                ' Usuario creado exitosamente';
             
             console.log(message);
             showToast(message, 'success');
             closeUserModal();
             await loadUsers();
         } else {
-            console.error('❌ Error:', result);
+            console.error(' Error:', result);
             
             // Mensaje más específico para username duplicado
             if (result.error && result.error.includes('ya existe')) {
-                showToast('❌ ' + result.error + '. Verifica que no exista como usuario activo.', 'error');
+                showToast(' ' + result.error + '. Verifica que no exista como usuario activo.', 'error');
             } else {
                 showToast(result.error || 'Error al guardar usuario', 'error');
             }
         }
         
     } catch (error) {
-        console.error('❌ Error guardando usuario:', error);
+        console.error(' Error guardando usuario:', error);
         showToast('Error al guardar usuario', 'error');
     }
 }
@@ -367,7 +367,7 @@ async function confirmReactivate() {
     
     const { existingUser, newData } = reactivateUserData;
     
-    console.log('🔄 Reactivando usuario ID:', existingUser.id);
+    console.log(' Reactivando usuario ID:', existingUser.id);
     
     try {
         // Primero actualizar los datos
@@ -378,8 +378,8 @@ async function confirmReactivate() {
             const toggleResult = await toggleUserStatus(existingUser.id);
             
             if (toggleResult.success) {
-                console.log('✅ Usuario reactivado exitosamente');
-                showToast('✅ Usuario reactivado y actualizado exitosamente', 'success');
+                console.log(' Usuario reactivado exitosamente');
+                showToast(' Usuario reactivado y actualizado exitosamente', 'success');
                 closeReactivateModal();
                 closeUserModal();
                 await loadUsers();
@@ -390,7 +390,7 @@ async function confirmReactivate() {
             showToast(updateResult.error || 'Error al actualizar usuario', 'error');
         }
     } catch (error) {
-        console.error('❌ Error en reactivación:', error);
+        console.error(' Error en reactivación:', error);
         showToast('Error al reactivar usuario', 'error');
     }
 }
@@ -405,25 +405,25 @@ async function handleToggleUser(userId, currentStatus) {
         return;
     }
     
-    console.log(`🔄 ${action} usuario ID:`, userId);
+    console.log(` ${action} usuario ID:`, userId);
     
     try {
         // Usar toggleUserStatus de api.js
         const result = await toggleUserStatus(userId);
         
-        console.log('📊 Respuesta:', result);
+        console.log(' Respuesta:', result);
         
         if (result.success) {
-            console.log(`✅ Usuario ${action}do`);
-            showToast(`✅ Usuario ${action}do exitosamente`, 'success');
+            console.log(` Usuario ${action}do`);
+            showToast(` Usuario ${action}do exitosamente`, 'success');
             await loadUsers();
         } else {
-            console.error('❌ Error:', result);
+            console.error(' Error:', result);
             showToast(result.error || `Error al ${action} usuario`, 'error');
         }
         
     } catch (error) {
-        console.error('❌ Error cambiando estado:', error);
+        console.error(' Error cambiando estado:', error);
         showToast(`Error al ${action} usuario`, 'error');
     }
 }
@@ -434,47 +434,47 @@ async function handleToggleUser(userId, currentStatus) {
 async function handleDeleteUser(userId, username) {
     // Doble confirmación para eliminar
     const confirmFirst = confirm(
-        `⚠️ ADVERTENCIA: Estás a punto de ELIMINAR PERMANENTEMENTE al usuario "${username}".\n\n` +
+        ` ADVERTENCIA: Estás a punto de ELIMINAR PERMANENTEMENTE al usuario "${username}".\n\n` +
         `Esta acción NO se puede deshacer.\n\n` +
         `Si solo quieres desactivar el usuario temporalmente, usa el botón de desactivar en su lugar.\n\n` +
         `¿Estás seguro de que quieres ELIMINAR este usuario?`
     );
     
     if (!confirmFirst) {
-        console.log('❌ Eliminación cancelada por el usuario');
+        console.log(' Eliminación cancelada por el usuario');
         return;
     }
     
     // Segunda confirmación
     const confirmSecond = confirm(
-        `🔴 ÚLTIMA CONFIRMACIÓN 🔴\n\n` +
+        ` ÚLTIMA CONFIRMACIÓN \n\n` +
         `Vas a eliminar permanentemente a "${username}".\n\n` +
         `Escribe mentalmente "CONFIRMAR" y presiona OK para continuar.`
     );
     
     if (!confirmSecond) {
-        console.log('❌ Eliminación cancelada en segunda confirmación');
+        console.log(' Eliminación cancelada en segunda confirmación');
         return;
     }
     
-    console.log(`🗑️ Eliminando usuario ID: ${userId}, Username: ${username}`);
+    console.log(` Eliminando usuario ID: ${userId}, Username: ${username}`);
     
     try {
         const result = await deleteUser(userId);
         
-        console.log('📊 Respuesta:', result);
+        console.log(' Respuesta:', result);
         
         if (result.success) {
-            console.log(`✅ Usuario eliminado permanentemente`);
-            showToast('✅ Usuario eliminado permanentemente', 'success');
+            console.log(` Usuario eliminado permanentemente`);
+            showToast(' Usuario eliminado permanentemente', 'success');
             await loadUsers();
         } else {
-            console.error('❌ Error:', result);
+            console.error(' Error:', result);
             showToast(result.error || 'Error al eliminar usuario', 'error');
         }
         
     } catch (error) {
-        console.error('❌ Error eliminando usuario:', error);
+        console.error(' Error eliminando usuario:', error);
         showToast('Error al eliminar usuario', 'error');
     }
 }

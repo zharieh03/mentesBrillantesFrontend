@@ -7,7 +7,7 @@ let editingStudentId = null;
 
 // Verificar permisos y cargar datos
 document.addEventListener('DOMContentLoaded', async function() {
-    console.log('🚀 Inicializando gestión de estudiantes...');
+    console.log('Inicializando gestión de estudiantes...');
     
     // Admin y Teacher pueden acceder
     if (!requireRole([CONFIG.ROLES.ADMIN, CONFIG.ROLES.TEACHER])) return;
@@ -28,7 +28,7 @@ document.addEventListener('DOMContentLoaded', async function() {
     await loadStudents();
     setupFilters();
     
-    console.log('✅ Gestión de estudiantes inicializada');
+    console.log(' Gestión de estudiantes inicializada');
 });
 
 /**
@@ -44,7 +44,7 @@ function goBack() {
 async function loadStudents() {
     const tbody = document.getElementById('studentsTable');
     
-    console.log('📋 Cargando estudiantes...');
+    console.log('Cargando estudiantes...');
     
     // Mostrar indicador de carga
     tbody.innerHTML = `
@@ -59,21 +59,21 @@ async function loadStudents() {
     try {
         const result = await getAllStudents(true);
         
-        console.log('📊 Respuesta de estudiantes:', result);
+        console.log('Respuesta de estudiantes:', result);
         
         if (result.success && result.data) {
             allStudents = result.data.data || [];
             
-            console.log(`✅ ${allStudents.length} estudiantes cargados (Total)`);
+            console.log(` ${allStudents.length} estudiantes cargados (Total)`);
             
             const activos = allStudents.filter(s => s.active === true || s.active === 1).length;
             const inactivos = allStudents.filter(s => s.active === false || s.active === 0).length;
-            console.log(`   📊 Activos: ${activos} | Inactivos: ${inactivos}`);
+            console.log(`   Activos: ${activos} | Inactivos: ${inactivos}`);
             
             applyFilters();
             updateStats();
         } else {
-            console.error('❌ Error en respuesta:', result);
+            console.error(' Error en respuesta:', result);
             tbody.innerHTML = `
                 <tr>
                     <td colspan="7" class="text-center text-danger">
@@ -82,11 +82,11 @@ async function loadStudents() {
                     </td>
                 </tr>
             `;
-            showToast('❌ Error al cargar estudiantes', 'error');
+            showToast(' Error al cargar estudiantes', 'error');
         }
         
     } catch (error) {
-        console.error('❌ Error cargando estudiantes:', error);
+        console.error(' Error cargando estudiantes:', error);
         tbody.innerHTML = `
             <tr>
                 <td colspan="7" class="text-center text-danger">
@@ -95,7 +95,7 @@ async function loadStudents() {
                 </td>
             </tr>
         `;
-        showToast('❌ Error de conexión al cargar estudiantes', 'error');
+        showToast(' Error de conexión al cargar estudiantes', 'error');
     }
 }
 
@@ -117,7 +117,7 @@ function renderStudents(students) {
         return;
     }
     
-    console.log(`🎨 Renderizando ${students.length} estudiantes en la tabla`);
+    console.log(`Renderizando ${students.length} estudiantes en la tabla`);
     
     tbody.innerHTML = students.map(s => `
         <tr>
@@ -194,12 +194,12 @@ function setupFilters() {
     });
     
     gradeFilter.addEventListener('change', function() {
-        console.log('🔄 Filtro de grado cambiado a:', this.value);
+        console.log('Filtro de grado cambiado a:', this.value);
         applyFilters();
     });
     
     statusFilter.addEventListener('change', function() {
-        console.log('🔄 Filtro de estado cambiado a:', this.value);
+        console.log('Filtro de estado cambiado a:', this.value);
         applyFilters();
     });
 }
@@ -212,7 +212,7 @@ function applyFilters() {
     const gradeFilter = document.getElementById('gradeFilter').value;
     const statusFilter = document.getElementById('statusFilter').value;
     
-    console.log('🔍 Aplicando filtros:', {
+    console.log('Aplicando filtros:', {
         busqueda: searchTerm || '(ninguna)',
         grado: gradeFilter || '(todos)',
         estado: statusFilter || '(todos)'
@@ -220,7 +220,7 @@ function applyFilters() {
     
     let filtered = [...allStudents];
     
-    console.log(`📊 Estudiantes antes de filtrar: ${filtered.length}`);
+    console.log(`Estudiantes antes de filtrar: ${filtered.length}`);
     
     // Filtro de búsqueda
     if (searchTerm) {
@@ -230,25 +230,25 @@ function applyFilters() {
             s.student_code.toLowerCase().includes(searchTerm) ||
             (s.guardian_name && s.guardian_name.toLowerCase().includes(searchTerm))
         );
-        console.log(`   ✅ Después de filtro de búsqueda: ${filtered.length}`);
+        console.log(`    Después de filtro de búsqueda: ${filtered.length}`);
     }
     
     // Filtro de grado
     if (gradeFilter) {
         filtered = filtered.filter(s => s.grade === gradeFilter);
-        console.log(`   ✅ Después de filtro de grado: ${filtered.length}`);
+        console.log(`    Después de filtro de grado: ${filtered.length}`);
     }
     
     // Filtro de estado
     if (statusFilter === 'active') {
         filtered = filtered.filter(s => s.active == true || s.active === 1);
-        console.log(`   ✅ Después de filtro activos: ${filtered.length}`);
+        console.log(`    Después de filtro activos: ${filtered.length}`);
     } else if (statusFilter === 'inactive') {
         filtered = filtered.filter(s => s.active == false || s.active === 0);
-        console.log(`   ✅ Después de filtro inactivos: ${filtered.length}`);
+        console.log(`    Después de filtro inactivos: ${filtered.length}`);
     }
     
-    console.log(`📊 Estudiantes después de todos los filtros: ${filtered.length}`);
+    console.log(`Estudiantes después de todos los filtros: ${filtered.length}`);
     
     renderStudents(filtered);
 }
@@ -265,7 +265,7 @@ function openCreateStudentModal() {
     document.getElementById('studentModal').classList.add('active');
     
     // Toast informativo
-    showToast('📝 Completa el formulario para crear un nuevo estudiante', 'info');
+    showToast('Completa el formulario para crear un nuevo estudiante', 'info');
 }
 
 /**
@@ -275,7 +275,7 @@ function viewStudent(studentId) {
     const student = allStudents.find(s => s.id === studentId);
     
     if (!student) {
-        showToast('❌ Estudiante no encontrado', 'error');
+        showToast(' Estudiante no encontrado', 'error');
         return;
     }
     
@@ -293,7 +293,7 @@ Registrado: ${formatDate(student.created_at)}
     `;
     
     alert(details);
-    showToast(`👁️ Viendo detalles de ${student.first_name} ${student.last_name}`, 'info');
+    showToast(`Viendo detalles de ${student.first_name} ${student.last_name}`, 'info');
 }
 
 /**
@@ -303,7 +303,7 @@ function editStudent(studentId) {
     const student = allStudents.find(s => s.id === studentId);
     
     if (!student) {
-        showToast('❌ Estudiante no encontrado', 'error');
+        showToast(' Estudiante no encontrado', 'error');
         return;
     }
     
@@ -320,7 +320,7 @@ function editStudent(studentId) {
     
     document.getElementById('studentModal').classList.add('active');
     
-    showToast(`✏️ Editando: ${student.first_name} ${student.last_name}`, 'info');
+    showToast(`Editando: ${student.first_name} ${student.last_name}`, 'info');
 }
 
 /**
@@ -348,10 +348,10 @@ async function saveStudent(event) {
         guardian_address: document.getElementById('guardianAddress').value.trim() || null
     };
     
-    console.log('💾 Guardando estudiante:', data);
+    console.log('Guardando estudiante:', data);
     
     // Mostrar toast de procesamiento
-    showToast('⏳ Guardando estudiante...', 'info');
+    showToast('Guardando estudiante...', 'info');
     
     try {
         let result;
@@ -362,29 +362,29 @@ async function saveStudent(event) {
             result = await createStudent(data);
         }
         
-        console.log('📊 Respuesta:', result);
+        console.log('Respuesta:', result);
         
         if (result.success) {
             const studentName = `${data.first_name} ${data.last_name}`;
             
             if (editingStudentId) {
-                showToast(`✅ ${studentName} actualizado exitosamente`, 'success');
-                console.log(`✅ Estudiante ${studentName} actualizado`);
+                showToast(` ${studentName} actualizado exitosamente`, 'success');
+                console.log(` Estudiante ${studentName} actualizado`);
             } else {
-                showToast(`✅ ${studentName} (${data.student_code}) creado exitosamente`, 'success');
-                console.log(`✅ Estudiante ${studentName} creado`);
+                showToast(` ${studentName} (${data.student_code}) creado exitosamente`, 'success');
+                console.log(` Estudiante ${studentName} creado`);
             }
             
             closeStudentModal();
             await loadStudents();
         } else {
-            console.error('❌ Error:', result);
-            showToast(`❌ Error: ${result.error || 'No se pudo guardar el estudiante'}`, 'error');
+            console.error(' Error:', result);
+            showToast(` Error: ${result.error || 'No se pudo guardar el estudiante'}`, 'error');
         }
         
     } catch (error) {
-        console.error('❌ Error guardando estudiante:', error);
-        showToast('❌ Error de conexión al guardar estudiante', 'error');
+        console.error(' Error guardando estudiante:', error);
+        showToast(' Error de conexión al guardar estudiante', 'error');
     }
 }
 
@@ -394,7 +394,7 @@ async function saveStudent(event) {
 async function handleToggleStudent(studentId, currentStatus) {
     const student = allStudents.find(s => s.id === studentId);
     if (!student) {
-        showToast('❌ Estudiante no encontrado', 'error');
+        showToast(' Estudiante no encontrado', 'error');
         return;
     }
     
@@ -402,33 +402,33 @@ async function handleToggleStudent(studentId, currentStatus) {
     const studentName = `${student.first_name} ${student.last_name}`;
     
     if (!confirm(`¿Estás seguro de ${action} a ${studentName}?`)) {
-        showToast('❌ Acción cancelada', 'warning');
+        showToast(' Acción cancelada', 'warning');
         return;
     }
     
-    console.log(`🔄 ${action} estudiante:`, studentName);
+    console.log(`${action} estudiante:`, studentName);
     
     // Mostrar toast de procesamiento
-    showToast(`⏳ ${action === 'desactivar' ? 'Desactivando' : 'Activando'} a ${studentName}...`, 'info');
+    showToast(`${action === 'desactivar' ? 'Desactivando' : 'Activando'} a ${studentName}...`, 'info');
     
     try {
         const result = await toggleStudentStatus(studentId);
         
-        console.log('📊 Respuesta:', result);
+        console.log('Respuesta:', result);
         
         if (result.success) {
-            const emoji = action === 'activar' ? '✅' : '⚠️';
+            const emoji = action === 'activar' ? '' : '⚠️';
             showToast(`${emoji} ${studentName} ${action}do exitosamente`, 'success');
-            console.log(`✅ Estudiante ${studentName} ${action}do`);
+            console.log(` Estudiante ${studentName} ${action}do`);
             await loadStudents();
         } else {
-            console.error('❌ Error:', result);
-            showToast(`❌ Error al ${action}: ${result.error || 'Operación fallida'}`, 'error');
+            console.error(' Error:', result);
+            showToast(` Error al ${action}: ${result.error || 'Operación fallida'}`, 'error');
         }
         
     } catch (error) {
-        console.error('❌ Error cambiando estado:', error);
-        showToast(`❌ Error de conexión al ${action} estudiante`, 'error');
+        console.error(' Error cambiando estado:', error);
+        showToast(` Error de conexión al ${action} estudiante`, 'error');
     }
 }
 
@@ -438,7 +438,7 @@ async function handleToggleStudent(studentId, currentStatus) {
 async function handleDeleteStudent(studentId, studentCode, studentName) {
     // Primera confirmación
     const confirmFirst = confirm(
-        `⚠️ ADVERTENCIA: Estás a punto de ELIMINAR PERMANENTEMENTE al estudiante:\n\n` +
+        `ADVERTENCIA: Estás a punto de ELIMINAR PERMANENTEMENTE al estudiante:\n\n` +
         `Código: ${studentCode}\n` +
         `Nombre: ${studentName}\n\n` +
         `Esta acción NO se puede deshacer.\n\n` +
@@ -447,45 +447,45 @@ async function handleDeleteStudent(studentId, studentCode, studentName) {
     );
     
     if (!confirmFirst) {
-        console.log('❌ Eliminación cancelada por el usuario');
-        showToast('❌ Eliminación cancelada', 'warning');
+        console.log(' Eliminación cancelada por el usuario');
+        showToast(' Eliminación cancelada', 'warning');
         return;
     }
     
     // Segunda confirmación
     const confirmSecond = confirm(
-        `🔴 ÚLTIMA CONFIRMACIÓN 🔴\n\n` +
+        ` ÚLTIMA CONFIRMACIÓN \n\n` +
         `Vas a eliminar permanentemente a "${studentName}" (${studentCode}).\n\n` +
         `Presiona OK para confirmar la eliminación definitiva.`
     );
     
     if (!confirmSecond) {
-        console.log('❌ Eliminación cancelada en segunda confirmación');
-        showToast('❌ Eliminación cancelada', 'warning');
+        console.log(' Eliminación cancelada en segunda confirmación');
+        showToast(' Eliminación cancelada', 'warning');
         return;
     }
     
-    console.log(`🗑️ Eliminando estudiante: ${studentName} (${studentCode})`);
+    console.log(` Eliminando estudiante: ${studentName} (${studentCode})`);
     
     // Mostrar toast de procesamiento
-    showToast(`⏳ Eliminando a ${studentName}...`, 'info');
+    showToast(` Eliminando a ${studentName}...`, 'info');
     
     try {
         const result = await deleteStudent(studentId);
         
-        console.log('📊 Respuesta:', result);
+        console.log(' Respuesta:', result);
         
         if (result.success) {
-            showToast(`🗑️ ${studentName} (${studentCode}) eliminado permanentemente`, 'success');
-            console.log(`✅ Estudiante ${studentName} eliminado permanentemente`);
+            showToast(` ${studentName} (${studentCode}) eliminado permanentemente`, 'success');
+            console.log(` Estudiante ${studentName} eliminado permanentemente`);
             await loadStudents();
         } else {
-            console.error('❌ Error:', result);
-            showToast(`❌ Error al eliminar: ${result.error || 'Operación fallida'}`, 'error');
+            console.error(' Error:', result);
+            showToast(` Error al eliminar: ${result.error || 'Operación fallida'}`, 'error');
         }
         
     } catch (error) {
-        console.error('❌ Error eliminando estudiante:', error);
-        showToast('❌ Error de conexión al eliminar estudiante', 'error');
+        console.error(' Error eliminando estudiante:', error);
+        showToast(' Error de conexión al eliminar estudiante', 'error');
     }
 }

@@ -10,11 +10,11 @@ let searchTimeout = null;
 // ============================================
 
 document.addEventListener('DOMContentLoaded', async function() {
-    console.log('🚀 Inicializando dashboard de portería...');
+    console.log('Inicializando dashboard de portería...');
     
     // Verificar permisos
     if (!requireRole([CONFIG.ROLES.ADMIN, CONFIG.ROLES.TEACHER, CONFIG.ROLES.SECURITY])) {
-        console.error('❌ Sin permisos para acceder');
+        console.error('Sin permisos para acceder');
         return;
     }
     
@@ -24,7 +24,7 @@ document.addEventListener('DOMContentLoaded', async function() {
     // Configurar buscador
     setupSearch();
     
-    console.log('✅ Dashboard inicializado correctamente');
+    console.log('Dashboard inicializado correctamente');
 });
 
 // ============================================
@@ -86,7 +86,7 @@ function setupSearch() {
         }
     });
     
-    console.log('✅ Buscador configurado');
+    console.log('Buscador configurado');
 }
 
 // ============================================
@@ -98,7 +98,7 @@ function setupSearch() {
  */
 async function loadStatistics() {
     try {
-        console.log('📊 Cargando estadísticas...');
+        console.log('Cargando estadísticas...');
         
         const result = await getDashboardStats();
         
@@ -112,14 +112,14 @@ async function loadStatistics() {
                                   (stats.today_movements?.exits || 0);
             document.getElementById('todayMovements').textContent = totalMovements;
             
-            console.log('✅ Estadísticas cargadas:', stats);
+            console.log('Estadísticas cargadas:', stats);
         } else {
-            console.error('❌ Error en respuesta de estadísticas:', result);
+            console.error('Error en respuesta de estadísticas:', result);
             showToast('Error al cargar estadísticas', 'error');
         }
         
     } catch (error) {
-        console.error('❌ Error cargando estadísticas:', error);
+        console.error('Error cargando estadísticas:', error);
         showToast('Error al cargar estadísticas', 'error');
     }
 }
@@ -139,7 +139,7 @@ async function performSearch(query) {
         return;
     }
     
-    console.log('🔍 Buscando:', query);
+    console.log('Buscando:', query);
     
     // Mostrar loading
     resultsDiv.innerHTML = '<div class="search-result-item text-center"><i class="fas fa-spinner fa-spin"></i> Buscando...</div>';
@@ -148,18 +148,18 @@ async function performSearch(query) {
     try {
         const result = await searchStudents(query);
         
-        console.log('📋 Resultados de búsqueda:', result);
+        console.log('Resultados de búsqueda:', result);
         
         if (result.success && result.data) {
             const students = result.data.data || [];
             displaySearchResults(students.filter(s => s.active));
         } else {
-            console.error('❌ Error en búsqueda:', result);
+            console.error('Error en búsqueda:', result);
             resultsDiv.innerHTML = '<div class="search-result-item text-center text-danger">Error en la búsqueda</div>';
         }
         
     } catch (error) {
-        console.error('❌ Error buscando estudiantes:', error);
+        console.error('Error buscando estudiantes:', error);
         resultsDiv.innerHTML = '<div class="search-result-item text-center text-danger">Error en la búsqueda</div>';
     }
 }
@@ -185,7 +185,7 @@ function displaySearchResults(students) {
         </div>
     `).join('');
     
-    console.log(`✅ Mostrando ${students.length} resultados`);
+    console.log(`Mostrando ${students.length} resultados`);
 }
 
 /**
@@ -221,19 +221,19 @@ async function selectStudent(studentId) {
         
         if (result.success && result.data) {
             selectedStudent = result.data.data;
-            console.log('✅ Estudiante seleccionado:', selectedStudent);
+            console.log('Estudiante seleccionado:', selectedStudent);
             
             await displayStudentInfo();
             
             // Limpiar búsqueda
             clearSearch();
         } else {
-            console.error('❌ Error obteniendo estudiante:', result);
+            console.error('Error obteniendo estudiante:', result);
             showToast('Error al obtener datos del estudiante', 'error');
         }
         
     } catch (error) {
-        console.error('❌ Error seleccionando estudiante:', error);
+        console.error('Error seleccionando estudiante:', error);
         showToast('Error al seleccionar estudiante', 'error');
     }
 }
@@ -275,7 +275,7 @@ async function displayStudentInfo() {
         block: 'nearest' 
     });
     
-    console.log(`✅ Mostrando info: ${selectedStudent.first_name} ${selectedStudent.last_name} - Estado: ${status}`);
+    console.log(`Mostrando info: ${selectedStudent.first_name} ${selectedStudent.last_name} - Estado: ${status}`);
 }
 
 // ============================================
@@ -287,13 +287,13 @@ async function displayStudentInfo() {
  */
 async function quickRegisterEntry() {
     if (!selectedStudent) {
-        showToast('⚠️ Selecciona un estudiante primero', 'warning');
+        showToast('Selecciona un estudiante primero', 'warning');
         return;
     }
     
     const guardianName = document.getElementById('guardianNameInput').value.trim() || null;
     
-    console.log('📥 Registrando ENTRADA:', {
+    console.log('Registrando ENTRADA:', {
         student: selectedStudent.first_name + ' ' + selectedStudent.last_name,
         guardian: guardianName
     });
@@ -306,8 +306,8 @@ async function quickRegisterEntry() {
         });
         
         if (result.success) {
-            console.log('✅ Entrada registrada exitosamente');
-            showToast(`✅ Entrada registrada: ${selectedStudent.first_name} ${selectedStudent.last_name}`, 'success');
+            console.log('Entrada registrada exitosamente');
+            showToast(`Entrada registrada: ${selectedStudent.first_name} ${selectedStudent.last_name}`, 'success');
             
             // Actualizar datos
             await Promise.all([
@@ -318,12 +318,12 @@ async function quickRegisterEntry() {
             // Limpiar selección
             clearSelection();
         } else {
-            console.error('❌ Error registrando entrada:', result);
+            console.error('Error registrando entrada:', result);
             showToast(result.error || 'Error al registrar entrada', 'error');
         }
         
     } catch (error) {
-        console.error('❌ Error registrando entrada:', error);
+        console.error('Error registrando entrada:', error);
         showToast('Error al registrar entrada', 'error');
     }
 }
@@ -333,13 +333,13 @@ async function quickRegisterEntry() {
  */
 async function quickRegisterExit() {
     if (!selectedStudent) {
-        showToast('⚠️ Selecciona un estudiante primero', 'warning');
+        showToast('Selecciona un estudiante primero', 'warning');
         return;
     }
     
     const guardianName = document.getElementById('guardianNameInput').value.trim() || null;
     
-    console.log('📤 Registrando SALIDA:', {
+    console.log('Registrando SALIDA:', {
         student: selectedStudent.first_name + ' ' + selectedStudent.last_name,
         guardian: guardianName
     });
@@ -352,8 +352,8 @@ async function quickRegisterExit() {
         });
         
         if (result.success) {
-            console.log('✅ Salida registrada exitosamente');
-            showToast(`✅ Salida registrada: ${selectedStudent.first_name} ${selectedStudent.last_name}`, 'success');
+            console.log('Salida registrada exitosamente');
+            showToast(`Salida registrada: ${selectedStudent.first_name} ${selectedStudent.last_name}`, 'success');
             
             // Actualizar datos
             await Promise.all([
@@ -364,12 +364,12 @@ async function quickRegisterExit() {
             // Limpiar selección
             clearSelection();
         } else {
-            console.error('❌ Error registrando salida:', result);
+            console.error('Error registrando salida:', result);
             showToast(result.error || 'Error al registrar salida', 'error');
         }
         
     } catch (error) {
-        console.error('❌ Error registrando salida:', error);
+        console.error('Error registrando salida:', error);
         showToast('Error al registrar salida', 'error');
     }
 }
@@ -381,7 +381,7 @@ function clearSelection() {
     selectedStudent = null;
     document.getElementById('selectedStudentSection').style.display = 'none';
     document.getElementById('guardianNameInput').value = '';
-    console.log('🧹 Selección limpiada');
+    console.log('Selección limpiada');
 }
 
 // ============================================
@@ -395,14 +395,14 @@ async function loadTodayMovements() {
     const tbody = document.getElementById('todayMovementsTable');
     
     try {
-        console.log('📋 Cargando movimientos de hoy...');
+        console.log('Cargando movimientos de hoy...');
         
         const result = await getTodayMovements();
         
         if (result.success && result.data) {
             const movements = result.data.data || [];
             
-            console.log(`✅ ${movements.length} movimientos cargados`);
+            console.log(`${movements.length} movimientos cargados`);
             
             if (movements.length === 0) {
                 tbody.innerHTML = `
@@ -436,7 +436,7 @@ async function loadTodayMovements() {
             `).join('');
             
         } else {
-            console.error('❌ Error cargando movimientos:', result);
+            console.error('Error cargando movimientos:', result);
             tbody.innerHTML = `
                 <tr>
                     <td colspan="5" class="text-center text-danger">
@@ -448,7 +448,7 @@ async function loadTodayMovements() {
         }
         
     } catch (error) {
-        console.error('❌ Error cargando movimientos:', error);
+        console.error('Error cargando movimientos:', error);
         tbody.innerHTML = `
             <tr>
                 <td colspan="5" class="text-center text-danger">

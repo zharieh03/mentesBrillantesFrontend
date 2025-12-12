@@ -10,11 +10,11 @@ let searchTimeout = null;
 // ============================================
 
 document.addEventListener('DOMContentLoaded', async function() {
-    console.log('🚀 Inicializando registro de movimientos...');
+    console.log('Inicializando registro de movimientos...');
     
     // Admin y Teacher pueden acceder
     if (!requireRole([CONFIG.ROLES.ADMIN, CONFIG.ROLES.TEACHER])) {
-        console.error('❌ Sin permisos para acceder');
+        console.error('Sin permisos para acceder');
         return;
     }
     
@@ -47,13 +47,13 @@ document.addEventListener('DOMContentLoaded', async function() {
         const day = String(today.getDate()).padStart(2, '0');
         dateFilter.value = `${year}-${month}-${day}`;
         
-        console.log('📅 Fecha establecida:', dateFilter.value);
+        console.log('Fecha establecida:', dateFilter.value);
     }
     
     await loadMovements();
     setupSearch();
     
-    console.log('✅ Registro de movimientos inicializado');
+    console.log(' Registro de movimientos inicializado');
 });
 
 // ============================================
@@ -106,7 +106,7 @@ function setupSearch() {
         }
     });
     
-    console.log('✅ Buscador configurado');
+    console.log(' Buscador configurado');
 }
 
 // ============================================
@@ -125,7 +125,7 @@ async function performSearch(query) {
         return;
     }
     
-    console.log('🔍 Buscando:', query);
+    console.log('Buscando:', query);
     
     resultsDiv.innerHTML = '<div class="text-center"><i class="fas fa-spinner fa-spin"></i> Buscando...</div>';
     resultsDiv.style.display = 'block';
@@ -134,7 +134,7 @@ async function performSearch(query) {
         // Usar searchStudents de api.js
         const result = await searchStudents(query);
         
-        console.log('📋 Resultados:', result);
+        console.log('Resultados:', result);
         
         if (result.success && result.data) {
             const students = result.data.data || [];
@@ -142,12 +142,12 @@ async function performSearch(query) {
             const activeStudents = students.filter(s => s.active === true || s.active === 1);
             displaySearchResults(activeStudents);
         } else {
-            console.error('❌ Error en búsqueda:', result);
+            console.error('Error en búsqueda:', result);
             resultsDiv.innerHTML = '<div class="text-center text-danger">Error en la búsqueda</div>';
         }
         
     } catch (error) {
-        console.error('❌ Error buscando estudiantes:', error);
+        console.error('Error buscando estudiantes:', error);
         resultsDiv.innerHTML = '<div class="text-center text-danger">Error en la búsqueda</div>';
     }
 }
@@ -174,7 +174,7 @@ function displaySearchResults(students) {
         </div>
     `).join('');
     
-    console.log(`✅ Mostrando ${students.length} resultados`);
+    console.log(` Mostrando ${students.length} resultados`);
 }
 
 /**
@@ -197,7 +197,7 @@ function clearSearch() {
         searchInput.value = '';
     }
     hideSearchResults();
-    console.log('🧹 Búsqueda limpiada');
+    console.log('Búsqueda limpiada');
 }
 
 // ============================================
@@ -215,19 +215,19 @@ async function selectStudent(studentId) {
         
         if (result.success && result.data) {
             selectedStudent = result.data.data;
-            console.log('✅ Estudiante seleccionado:', selectedStudent);
+            console.log(' Estudiante seleccionado:', selectedStudent);
             
             await displayStudentInfo();
             
             // Limpiar búsqueda
             clearSearch();
         } else {
-            console.error('❌ Error obteniendo estudiante:', result);
+            console.error('Error obteniendo estudiante:', result);
             showToast('Error al obtener datos del estudiante', 'error');
         }
         
     } catch (error) {
-        console.error('❌ Error seleccionando estudiante:', error);
+        console.error('Error seleccionando estudiante:', error);
         showToast('Error al seleccionar estudiante', 'error');
     }
 }
@@ -238,7 +238,7 @@ async function selectStudent(studentId) {
 async function displayStudentInfo() {
     if (!selectedStudent) return;
     
-    console.log('📊 Obteniendo estado actual del estudiante...');
+    console.log('Obteniendo estado actual del estudiante...');
     
     // Obtener estado actual del estudiante
     const statusResult = await getStudentStatus(selectedStudent.id);
@@ -246,11 +246,11 @@ async function displayStudentInfo() {
     let statusClass = 'badge-secondary';
     let suggestedType = 'entry';
     
-    console.log('🔍 Respuesta de estado:', statusResult);
+    console.log('Respuesta de estado:', statusResult);
     
     if (statusResult.success && statusResult.data) {
         const statusData = statusResult.data.data;
-        console.log('📋 Estado del estudiante:', statusData);
+        console.log('Estado del estudiante:', statusData);
         
         if (statusData && statusData.status === 'inside') {
             status = 'Dentro';
@@ -263,7 +263,7 @@ async function displayStudentInfo() {
         }
     }
     
-    console.log(`✅ Estado determinado: ${status} - Sugerido: ${suggestedType}`);
+    console.log(` Estado determinado: ${status} - Sugerido: ${suggestedType}`);
     
     // Actualizar UI
     const selectedStudentName = document.getElementById('selectedStudentName');
@@ -310,7 +310,7 @@ async function displayStudentInfo() {
         setTimeout(() => movementType.focus(), 300);
     }
     
-    console.log(`✅ UI actualizada - ${selectedStudent.first_name} ${selectedStudent.last_name} está ${status}`);
+    console.log(` UI actualizada - ${selectedStudent.first_name} ${selectedStudent.last_name} está ${status}`);
 }
 
 /**
@@ -329,7 +329,7 @@ function clearSelection() {
         movementForm.reset();
     }
     
-    console.log('🧹 Selección limpiada');
+    console.log('Selección limpiada');
 }
 
 // ============================================
@@ -344,7 +344,7 @@ async function handleMovementSubmit(event) {
     event.preventDefault();
     
     if (!selectedStudent) {
-        showToast('⚠️ Selecciona un estudiante primero', 'warning');
+        showToast('Selecciona un estudiante primero', 'warning');
         return;
     }
     
@@ -353,7 +353,7 @@ async function handleMovementSubmit(event) {
     const notes = document.getElementById('notes');
     
     if (!movementType) {
-        showToast('⚠️ Error en el formulario', 'error');
+        showToast('Error en el formulario', 'error');
         return;
     }
     
@@ -362,12 +362,12 @@ async function handleMovementSubmit(event) {
     const movementNotes = notes ? notes.value.trim() : null;
     
     if (!type) {
-        showToast('⚠️ Selecciona el tipo de movimiento', 'warning');
+        showToast('Selecciona el tipo de movimiento', 'warning');
         movementType.focus();
         return;
     }
     
-    console.log(`📝 Registrando ${type === 'entry' ? 'ENTRADA' : 'SALIDA'}:`, {
+    console.log(`Registrando ${type === 'entry' ? 'ENTRADA' : 'SALIDA'}:`, {
         student: `${selectedStudent.first_name} ${selectedStudent.last_name}`,
         guardian: guardian,
         notes: movementNotes
@@ -398,17 +398,17 @@ async function handleMovementSubmit(event) {
             movementData.notes = movementNotes;
         }
         
-        console.log('📤 Enviando datos al backend:', movementData);
+        console.log('Enviando datos al backend:', movementData);
         
         // Usar registerMovement de api.js
         const result = await registerMovement(movementData);
         
-        console.log('📥 Respuesta del backend:', result);
+        console.log(' Respuesta del backend:', result);
         
         if (result.success) {
             const message = type === 'entry' ? 
-                `✅ Entrada registrada: ${selectedStudent.first_name} ${selectedStudent.last_name}` :
-                `✅ Salida registrada: ${selectedStudent.first_name} ${selectedStudent.last_name}`;
+                ` Entrada registrada: ${selectedStudent.first_name} ${selectedStudent.last_name}` :
+                ` Salida registrada: ${selectedStudent.first_name} ${selectedStudent.last_name}`;
             
             console.log(message);
             showToast(message, 'success');
@@ -420,7 +420,7 @@ async function handleMovementSubmit(event) {
             clearSelection();
             
         } else {
-            console.error('❌ Error del backend:', result);
+            console.error('Error del backend:', result);
             
             // Mostrar mensaje de error específico
             const errorMsg = result.error || 'Error al registrar movimiento';
@@ -434,7 +434,7 @@ async function handleMovementSubmit(event) {
         }
         
     } catch (error) {
-        console.error('❌ Excepción en el registro:', error);
+        console.error('Excepción en el registro:', error);
         showToast('Error al registrar movimiento', 'error');
         
         // Rehabilitar botón solo si hay error
@@ -473,7 +473,7 @@ async function loadMovements() {
         }
     }
     
-    console.log('📋 Cargando movimientos para fecha:', dateValue);
+    console.log('Cargando movimientos para fecha:', dateValue);
     
     // Mostrar indicador de carga
     tbody.innerHTML = `
@@ -488,12 +488,12 @@ async function loadMovements() {
         // Siempre usar getMovementsByDate con la fecha específica
         const result = await getMovementsByDate(dateValue);
         
-        console.log('📥 Respuesta de movimientos:', result);
+        console.log('Respuesta de movimientos:', result);
         
         if (result.success && result.data) {
             const movements = result.data.data || [];
             
-            console.log(`✅ ${movements.length} movimientos cargados para ${dateValue}`);
+            console.log(`${movements.length} movimientos cargados para ${dateValue}`);
             
             // Actualizar estadísticas
             const entries = movements.filter(m => m.type === 'entry').length;
@@ -544,7 +544,7 @@ async function loadMovements() {
             `).join('');
             
         } else {
-            console.error('❌ Error cargando movimientos:', result);
+            console.error('Error cargando movimientos:', result);
             tbody.innerHTML = `
                 <tr>
                     <td colspan="6" class="text-center text-danger">
@@ -556,7 +556,7 @@ async function loadMovements() {
         }
         
     } catch (error) {
-        console.error('❌ Excepción cargando movimientos:', error);
+        console.error('Excepción cargando movimientos:', error);
         tbody.innerHTML = `
             <tr>
                 <td colspan="6" class="text-center text-danger">
