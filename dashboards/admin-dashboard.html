@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel Administrador - Mentes Brillantes</title>
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Estilos -->
+    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="stylesheet" href="../css/admin-dashnoard.css">
+</head>
+<body>
+    <!-- Decoraciones de fondo -->
+    <div class="sky-decoration">
+        <div class="sun"></div>
+        <div class="cloud cloud-1"></div>
+        <div class="cloud cloud-2"></div>
+        <div class="cloud cloud-3"></div>
+    </div>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="navbar-brand">
+            <i class="fas fa-graduation-cap"></i>
+            <span>MENTES BRILLANTES</span>
+            <span class="role-badge badge-danger">Administrador</span>
+        </div>
+        <div class="navbar-user">
+            <i class="fas fa-user-circle"></i>
+            <span id="userName">Cargando...</span>
+            <button onclick="logout()" class="btn btn-sm btn-danger">
+                <i class="fas fa-sign-out-alt"></i> Salir
+            </button>
+        </div>
+    </nav>
+
+    <!-- Contenido Principal -->
+    <div class="dashboard-container">
+        <!-- Header -->
+        <div class="dashboard-header">
+            <h1>
+                <i class="fas fa-user-shield"></i>
+                Panel de Administración
+            </h1>
+            <p>Control total del sistema</p>
+        </div>
+
+        <!-- Estadísticas Cards -->
+        <div class="stats-grid">
+            <div class="stat-card stat-primary">
+                <div class="stat-icon">
+                    <i class="fas fa-user-shield"></i>
+                </div>
+                <div class="stat-content">
+                    <h3 id="totalUsers">0</h3>
+                    <p>Usuarios del Sistema</p>
+                </div>
+            </div>
+
+            <div class="stat-card stat-info">
+                <div class="stat-icon">
+                    <i class="fas fa-users"></i>
+                </div>
+                <div class="stat-content">
+                    <h3 id="totalStudents">0</h3>
+                    <p>Estudiantes Totales</p>
+                </div>
+            </div>
+
+            <div class="stat-card stat-success">
+                <div class="stat-icon">
+                    <i class="fas fa-sign-in-alt"></i>
+                </div>
+                <div class="stat-content">
+                    <h3 id="todayEntries">0</h3>
+                    <p>Entradas Hoy</p>
+                </div>
+            </div>
+
+            <div class="stat-card stat-danger">
+                <div class="stat-icon">
+                    <i class="fas fa-sign-out-alt"></i>
+                </div>
+                <div class="stat-content">
+                    <h3 id="todayExits">0</h3>
+                    <p>Salidas Hoy</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Acciones Rápidas -->
+        <div class="section">
+            <h2>
+                <i class="fas fa-bolt"></i>
+                Acciones Rápidas
+            </h2>
+            
+            <div class="quick-actions-grid">
+                <a href="../pages/admin/users.html" class="quick-action-card card-danger">
+                    <div class="quick-action-icon">
+                        <i class="fas fa-user-plus"></i>
+                    </div>
+                    <h3>Gestionar Usuarios</h3>
+                    <p>Crear, editar y administrar usuarios del sistema</p>
+                </a>
+
+                <a href="../pages/teacher/students.html" class="quick-action-card card-info">
+                    <div class="quick-action-icon">
+                        <i class="fas fa-users-cog"></i>
+                    </div>
+                    <h3>Gestionar Estudiantes</h3>
+                    <p>CRUD completo de estudiantes</p>
+                </a>
+
+                <a href="../pages/teacher/movements.html" class="quick-action-card card-success">
+                    <div class="quick-action-icon">
+                        <i class="fas fa-door-open"></i>
+                    </div>
+                    <h3>Ver Movimientos</h3>
+                    <p>Historial completo de entradas y salidas</p>
+                </a>
+
+                <a href="../pages/admin/full-reports.html" class="quick-action-card card-warning">
+                    <div class="quick-action-icon">
+                        <i class="fas fa-chart-bar"></i>
+                    </div>
+                    <h3>Reportes Completos</h3>
+                    <p>Estadísticas y análisis avanzados</p>
+                </a>
+            </div>
+        </div>
+
+        <!-- Actividad Reciente -->
+        <div class="section">
+            <div class="section-header">
+                <h2>
+                    <i class="fas fa-history"></i>
+                    Actividad Reciente
+                </h2>
+                <span class="badge badge-info" id="movementCount">0 movimientos hoy</span>
+            </div>
+
+            <div class="table-container">
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>Estudiante</th>
+                            <th>Grado</th>
+                            <th>Tipo</th>
+                            <th>Hora</th>
+                            <th>Acudiente</th>
+                        </tr>
+                    </thead>
+                    <tbody id="recentMovementsTable">
+                        <tr>
+                            <td colspan="5" class="text-center">
+                                <i class="fas fa-spinner fa-spin"></i>
+                                Cargando movimientos...
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="../js/config.js"></script>
+    <script src="../js/utils.js"></script>
+    <script src="../js/auth.js"></script>
+    <script src="../js/api.js"></script>
+    <script src="../js/dashboards/admin-dashboard.js"></script>
+</body>
+</html>

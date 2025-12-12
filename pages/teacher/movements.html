@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro de Movimientos - Mentes Brillantes</title>
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Estilos -->
+    <link rel="stylesheet" href="../../css/styles.css">
+    <link rel="stylesheet" href="../../css/movements.css">
+</head>
+<body>
+    <!-- Decoraciones de fondo -->
+    <div class="decoraciones-cielo">
+        <div class="sol-decorativo"></div>
+        <div class="nube-decorativa nube-1"></div>
+        <div class="nube-decorativa nube-2"></div>
+    </div>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="navbar-brand">
+            <button onclick="goBack()" class="back-btn">
+                <i class="fas fa-arrow-left"></i>
+            </button>
+            <i class="fas fa-graduation-cap"></i>
+            <span>MENTES BRILLANTES</span>
+            <span class="role-badge badge-success" id="roleBadge">Cargando...</span>
+        </div>
+        <div class="navbar-user">
+            <i class="fas fa-user-circle"></i>
+            <span id="userName">Cargando...</span>
+            <button onclick="logout()" class="btn btn-sm btn-danger">
+                <i class="fas fa-sign-out-alt"></i> Salir
+            </button>
+        </div>
+    </nav>
+
+    <!-- Contenido Principal -->
+    <div class="dashboard-container">
+        <!-- Header -->
+        <div class="dashboard-header">
+            <h1>
+                <i class="fas fa-door-open"></i>
+                Registro de Movimientos
+            </h1>
+            <p>Registra entradas y salidas de estudiantes</p>
+        </div>
+
+        <!-- Registro Rápido -->
+        <div class="section highlight-section">
+            <h2>
+                <i class="fas fa-bolt"></i>
+                Registro Rápido
+            </h2>
+            
+            <!-- Buscador -->
+            <div class="search-container">
+                <div class="search-box-large">
+                    <i class="fas fa-search"></i>
+                    <input 
+                        type="text" 
+                        id="studentSearch" 
+                        placeholder="Buscar estudiante por código o nombre..."
+                        autocomplete="off"
+                    >
+                    <button onclick="clearSearch()" class="btn-clear" type="button">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                
+                <!-- Resultados de búsqueda -->
+                <div id="searchResults" class="search-results"></div>
+            </div>
+
+            <!-- Estudiante Seleccionado -->
+            <div id="selectedStudentSection" style="display: none;">
+                <div class="student-selected-card">
+                    <div class="student-info">
+                        <div class="student-avatar">
+                            <i class="fas fa-user-graduate"></i>
+                        </div>
+                        <div class="student-details">
+                            <h3 id="selectedStudentName">-</h3>
+                            <p>
+                                <span id="selectedStudentCode" class="badge badge-info">-</span>
+                                <span id="selectedStudentGrade">-</span>
+                            </p>
+                            <p class="student-status">
+                                Estado: <span id="selectedStudentStatus">-</span>
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Formulario de registro -->
+                    <form id="movementForm" onsubmit="handleMovementSubmit(event)">
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label class="form-label">
+                                    <i class="fas fa-exchange-alt"></i>
+                                    Tipo de Movimiento *
+                                </label>
+                                <select id="movementType" class="form-control form-select" required>
+                                    <option value="">Selecciona...</option>
+                                    <option value="entry">Entrada</option>
+                                    <option value="exit">Salida</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label">
+                                    <i class="fas fa-user"></i>
+                                    Nombre del Acudiente
+                                </label>
+                                <input 
+                                    type="text" 
+                                    id="guardianName"
+                                    class="form-control"
+                                    placeholder="Opcional"
+                                >
+                            </div>
+
+                            <div class="form-group full-width">
+                                <label class="form-label">
+                                    <i class="fas fa-sticky-note"></i>
+                                    Notas
+                                </label>
+                                <textarea 
+                                    id="notes"
+                                    class="form-control"
+                                    rows="2"
+                                    placeholder="Observaciones opcionales..."
+                                ></textarea>
+                            </div>
+                        </div>
+
+                        <div class="action-buttons">
+                            <button type="button" onclick="clearSelection()" class="btn btn-secondary">
+                                <i class="fas fa-times"></i> Cancelar
+                            </button>
+                            <button type="submit" class="btn btn-success btn-lg">
+                                <i class="fas fa-check"></i> Registrar
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Filtros de historial -->
+        <div class="section">
+            <div class="section-header">
+                <h2>
+                    <i class="fas fa-history"></i>
+                    Historial de Movimientos
+                </h2>
+                <div class="filter-group">
+                    <label>
+                        <i class="fas fa-calendar"></i>
+                        Fecha:
+                    </label>
+                    <input type="date" id="dateFilter" class="form-control" value="">
+                    <button onclick="loadMovements()" class="btn btn-sm btn-primary">
+                        <i class="fas fa-filter"></i> Filtrar
+                    </button>
+                </div>
+            </div>
+
+            <!-- Estadísticas del día -->
+            <div class="stats-row">
+                <div class="stat-item stat-success">
+                    <i class="fas fa-sign-in-alt"></i>
+                    <div>
+                        <strong id="todayEntries">0</strong>
+                        <span>Entradas</span>
+                    </div>
+                </div>
+                <div class="stat-item stat-danger">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <div>
+                        <strong id="todayExits">0</strong>
+                        <span>Salidas</span>
+                    </div>
+                </div>
+                <div class="stat-item stat-info">
+                    <i class="fas fa-door-open"></i>
+                    <div>
+                        <strong id="totalMovements">0</strong>
+                        <span>Total</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tabla de movimientos -->
+            <div class="table-container">
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th><i class="fas fa-clock"></i> Hora</th>
+                            <th><i class="fas fa-user-graduate"></i> Estudiante</th>
+                            <th><i class="fas fa-layer-group"></i> Grado</th>
+                            <th><i class="fas fa-exchange-alt"></i> Tipo</th>
+                            <th><i class="fas fa-user"></i> Acudiente</th>
+                            <th><i class="fas fa-user-circle"></i> Registrado por</th>
+                        </tr>
+                    </thead>
+                    <tbody id="movementsTable">
+                        <tr>
+                            <td colspan="6" class="text-center">
+                                <i class="fas fa-spinner fa-spin"></i>
+                                Cargando movimientos...
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="../../js/config.js"></script>
+    <script src="../../js/utils.js"></script>
+    <script src="../../js/auth.js"></script>
+    <script src="../../js/api.js"></script>
+    <script src="../../js/pages/teacher/movements.js"></script>
+</body>
+</html>

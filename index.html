@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Mentes Brillantes</title>
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Estilos -->
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body class="login-page">
+
+    <!-- DECORACIONES DEL CIELO -->
+    <div class="decoraciones-cielo">
+        <div class="sol-decorativo"></div>
+        <div class="nube-decorativa nube-1"></div>
+        <div class="nube-decorativa nube-2"></div>
+    </div>
+
+    <!-- CONTENEDOR PRINCIPAL -->
+    <div class="container login-container">
+
+        <!-- CARD DEL LOGIN -->
+        <div class="card login-card">
+
+            <!-- ENCABEZADO DEL LOGIN -->
+            <div class="login-header" style="text-align: center; margin-bottom: var(--spacing-lg);">
+                <div class="logo" style="
+                    width: 80px;
+                    height: 80px;
+                    background: var(--color-primary);
+                    color: white;
+                    border-radius: var(--radius-full);
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    margin: 0 auto var(--spacing-sm);
+                    font-size: 2rem;
+                    box-shadow: var(--shadow-md);
+                ">
+                    <i class="fas fa-graduation-cap"></i>
+                </div>
+
+                <h1 style="font-family: var(--font-title); font-size: var(--text-3xl); color: var(--text-primary);">
+                    MENTES BRILLANTES
+                </h1>
+                <p style="color: var(--text-secondary); font-size: var(--text-sm);">
+                    Sistema de Control de Asistencia
+                </p>
+            </div>
+
+            <!-- FORMULARIO -->
+            <form id="loginForm" onsubmit="handleLogin(event)">
+
+                <!-- Usuario -->
+                <div class="form-group">
+                    <label class="form-label" for="username">
+                        <i class="fas fa-user"></i> Usuario
+                    </label>
+                    <input 
+                        type="text"
+                        id="username"
+                        name="username"
+                        class="form-control"
+                        placeholder="Ingresa tu usuario"
+                        required
+                    >
+                </div>
+
+                <!-- Contraseña -->
+                <div class="form-group">
+                    <label class="form-label" for="password">
+                        <i class="fas fa-lock"></i> Contraseña
+                    </label>
+
+                    <div style="position: relative;">
+                        <input 
+                            type="password"
+                            id="password"
+                            name="password"
+                            class="form-control"
+                            placeholder="Ingresa tu contraseña"
+                            required
+                        >
+                        <button 
+                            type="button" 
+                            onclick="togglePassword()"
+                            class="toggle-password"
+                            style="
+                                position: absolute;
+                                right: 12px;
+                                top: 50%;
+                                transform: translateY(-50%);
+                                background: none;
+                                border: none;
+                                cursor: pointer;
+                            "
+                        >
+                            <i class="fas fa-eye" id="toggleIcon"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Recordar Sesión -->
+                <div class="form-group" style="display:flex; align-items:center; gap:10px; margin-top:-10px;">
+                    <input type="checkbox" id="rememberMe">
+                    <label for="rememberMe" style="cursor:pointer;">Recordar sesión</label>
+                </div>
+
+                <!-- BOTÓN LOGIN -->
+                <button 
+                    type="submit" 
+                    class="btn btn-primary btn-block"
+                    id="loginBtn"
+                    style="width: 100%; margin-top: var(--spacing-sm);"
+                >
+                    <i class="fas fa-sign-in-alt"></i>
+                    Iniciar Sesión
+                </button>
+            </form>
+
+            <!-- SECCIÓN DEV -->
+            <div class="dev-section" style="margin-top: var(--spacing-lg); text-align:center;">
+                <button 
+                    type="button" 
+                    class="btn btn-info btn-sm"
+                    onclick="toggleDevUsers()"
+                >
+                    <i class="fas fa-code"></i>
+                    Ver usuarios de prueba
+                </button>
+
+                <div id="devUsers" class="dev-users" style="display:none; margin-top: var(--spacing-md);">
+                    <h4 style="margin-bottom: var(--spacing-sm);">Usuarios de Prueba</h4>
+
+                    <div class="dev-user-list" style="display:flex; flex-direction:column; gap:10px;">
+                        <button onclick="fillCredentials('admin', 'password')" class="btn btn-secondary btn-sm">
+                            <i class="fas fa-user-shield"></i> Admin (admin / password)
+                        </button>
+
+                        <button onclick="fillCredentials('docente1', 'password')" class="btn btn-secondary btn-sm">
+                            <i class="fas fa-chalkboard-teacher"></i> Docente (docente1 / password)
+                        </button>
+
+                        <button onclick="fillCredentials('porteria1', 'password')" class="btn btn-secondary btn-sm">
+                            <i class="fas fa-shield-alt"></i> Portería (porteria1 / password)
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="login-footer" style="text-align:center; margin-top: var(--spacing-md); color: var(--text-secondary);">
+            <p>&copy; 2024 Mentes Brillantes. Todos los derechos reservados.</p>
+        </div>
+
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/config.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/pages/index.js"></script>
+</body>
+</html>

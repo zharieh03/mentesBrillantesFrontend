@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reportes Completos - Mentes Brillantes</title>
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Chart.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
+    
+    <!-- Estilos -->
+    <link rel="stylesheet" href="../../css/styles.css">
+    
+    <style>
+        /* ============================================
+           ESTILOS ADICIONALES PARA REPORTES
+           ============================================ */
+        
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--color-primary), #764ba2);
+            color: white;
+            border-radius: var(--radius-md);
+            border: none;
+            cursor: pointer;
+            transition: all var(--transition-normal);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .back-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .dashboard-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: var(--spacing-xl) var(--spacing-md);
+            position: relative;
+            z-index: 1;
+        }
+
+        .navbar {
+            background: var(--bg-white);
+            padding: var(--spacing-md) var(--spacing-lg);
+            box-shadow: var(--shadow-md);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .navbar-brand {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--color-primary);
+        }
+
+        .navbar-brand i.fa-graduation-cap {
+            font-size: 2rem;
+        }
+
+        .navbar-user {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+            color: var(--text-primary);
+        }
+
+        .navbar-user i {
+            font-size: 1.8rem;
+            color: var(--color-primary);
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: var(--spacing-xl);
+            flex-wrap: wrap;
+            gap: var(--spacing-md);
+        }
+
+        .section-header h1 {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--color-primary);
+            margin-bottom: var(--spacing-xs);
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+        }
+
+        .section-header p {
+            color: var(--text-secondary);
+            font-size: 1rem;
+            margin: 0;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: var(--spacing-sm);
+        }
+
+        .section {
+            background: var(--bg-white);
+            border-radius: var(--radius-lg);
+            padding: var(--spacing-lg);
+            box-shadow: var(--shadow-md);
+            margin-bottom: var(--spacing-lg);
+        }
+
+        .section h2,
+        .section h3 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: var(--spacing-md);
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+        }
+
+        .section h3 {
+            font-size: 1.25rem;
+        }
+
+        .table-container {
+            overflow-x: auto;
+        }
+
+        /* Filters section */
+        .filters-section {
+            background: var(--bg-white);
+            padding: var(--spacing-lg);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-md);
+            margin-bottom: var(--spacing-lg);
+            display: flex;
+            gap: var(--spacing-md);
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .filter-group {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-xs);
+        }
+
+        .filter-group label {
+            font-weight: 600;
+            color: var(--text-primary);
+            font-size: var(--text-sm);
+        }
+
+        .filter-group select,
+        .filter-group input[type="date"] {
+            padding: 0.75rem;
+            border: 2px solid var(--bg-gray);
+            border-radius: var(--radius-md);
+            font-size: var(--text-base);
+            font-family: var(--font-primary);
+            transition: all var(--transition-normal);
+            min-width: 150px;
+        }
+
+        .filter-group select {
+            appearance: none;
+            background-color: var(--bg-white);
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23333' d='M6 9L1 4h10z'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 0.75rem center;
+            padding-right: 2.5rem;
+        }
+
+        .filter-group select:focus,
+        .filter-group input[type="date"]:focus {
+            outline: none;
+            border-color: var(--color-primary);
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        /* Stats grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: var(--spacing-lg);
+            margin-bottom: var(--spacing-lg);
+        }
+
+        .stat-card {
+            background: var(--bg-white);
+            border-radius: var(--radius-lg);
+            padding: var(--spacing-lg);
+            box-shadow: var(--shadow-md);
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-md);
+            transition: all var(--transition-normal);
+            border-left: 5px solid;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-xl);
+        }
+
+        .stat-primary { border-color: var(--color-primary); }
+        .stat-info { border-color: var(--color-info); }
+        .stat-success { border-color: var(--color-success); }
+        .stat-danger { border-color: var(--color-danger); }
+        .stat-warning { border-color: var(--color-warning); }
+
+        .stat-icon {
+            width: 70px;
+            height: 70px;
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: white;
+            flex-shrink: 0;
+        }
+
+        .stat-primary .stat-icon { background: linear-gradient(135deg, var(--color-primary), #764ba2); }
+        .stat-info .stat-icon { background: linear-gradient(135deg, var(--color-info), #2980b9); }
+        .stat-success .stat-icon { background: linear-gradient(135deg, var(--color-success), #27ae60); }
+        .stat-danger .stat-icon { background: linear-gradient(135deg, var(--color-danger), #c0392b); }
+        .stat-warning .stat-icon { background: linear-gradient(135deg, var(--color-warning), #e67e22); }
+
+        .stat-content h3 {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 0.25rem;
+        }
+
+        .stat-content p {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            margin: 0;
+        }
+
+        /* Charts grid */
+        .charts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: var(--spacing-lg);
+            margin-bottom: var(--spacing-lg);
+        }
+
+        .chart-section {
+            min-height: 350px;
+        }
+
+        .chart-section canvas {
+            max-height: 300px;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .charts-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                gap: var(--spacing-sm);
+                padding: var(--spacing-sm);
+            }
+
+            .navbar-brand {
+                font-size: 1.2rem;
+            }
+
+            .section-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .section-header h1 {
+                font-size: 1.5rem;
+            }
+
+            .action-buttons {
+                width: 100%;
+                flex-direction: column;
+            }
+
+            .action-buttons .btn {
+                width: 100%;
+            }
+
+            .filters-section {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .filter-group {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .filter-group select,
+            .filter-group input[type="date"] {
+                width: 100%;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .charts-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .dashboard-container {
+                padding: var(--spacing-md) var(--spacing-sm);
+            }
+        }
+
+        @media (max-width: 480px) {
+            .navbar-brand span:not(.role-badge) {
+                display: none;
+            }
+
+            .stat-card {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .stat-icon {
+                width: 60px;
+                height: 60px;
+                font-size: 1.5rem;
+            }
+
+            .stat-content h3 {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Decoraciones de fondo -->
+    <div class="decoraciones-cielo">
+        <div class="sol-decorativo"></div>
+        <div class="nube-decorativa nube-1"></div>
+        <div class="nube-decorativa nube-2"></div>
+    </div>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="navbar-brand">
+            <button onclick="goBack()" class="back-btn">
+                <i class="fas fa-arrow-left"></i>
+            </button>
+            <i class="fas fa-graduation-cap"></i>
+            <span>MENTES BRILLANTES</span>
+            <span class="role-badge badge-danger">Administrador</span>
+        </div>
+        <div class="navbar-user">
+            <i class="fas fa-user-circle"></i>
+            <span id="userName">Cargando...</span>
+            <button onclick="logout()" class="btn btn-sm btn-danger">
+                <i class="fas fa-sign-out-alt"></i> Salir
+            </button>
+        </div>
+    </nav>
+
+    <!-- Contenido Principal -->
+    <div class="dashboard-container">
+        <!-- Header -->
+        <div class="section-header">
+            <div>
+                <h1>
+                    <i class="fas fa-chart-bar"></i>
+                    Reportes y Estadísticas Completas
+                </h1>
+                <p>Análisis detallado del sistema</p>
+            </div>
+            <div class="action-buttons">
+                <button onclick="exportReport()" class="btn btn-success">
+                    <i class="fas fa-file-excel"></i> Exportar
+                </button>
+                <button onclick="printReport()" class="btn btn-info">
+                    <i class="fas fa-print"></i> Imprimir
+                </button>
+            </div>
+        </div>
+
+        <!-- Selector de Rango -->
+        <div class="filters-section">
+            <div class="filter-group">
+                <label>Período:</label>
+                <select id="periodSelector" onchange="changePeriod()">
+                    <option value="today">Hoy</option>
+                    <option value="week">Esta Semana</option>
+                    <option value="month" selected>Este Mes</option>
+                    <option value="custom">Personalizado</option>
+                </select>
+            </div>
+
+            <div id="customDateRange" style="display: none;">
+                <div class="filter-group">
+                    <label>Desde:</label>
+                    <input type="date" id="startDate">
+                </div>
+                <div class="filter-group">
+                    <label>Hasta:</label>
+                    <input type="date" id="endDate">
+                </div>
+                <button onclick="applyCustomRange()" class="btn btn-sm btn-primary">
+                    <i class="fas fa-filter"></i> Aplicar
+                </button>
+            </div>
+        </div>
+
+        <!-- Resumen Estadístico -->
+        <div class="section">
+            <h2><i class="fas fa-chart-pie"></i> Resumen del Período</h2>
+            
+            <div class="stats-grid">
+                <div class="stat-card stat-info">
+                    <div class="stat-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3 id="totalStudents">0</h3>
+                        <p>Estudiantes Activos</p>
+                    </div>
+                </div>
+
+                <div class="stat-card stat-success">
+                    <div class="stat-icon">
+                        <i class="fas fa-sign-in-alt"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3 id="totalEntries">0</h3>
+                        <p>Entradas Totales</p>
+                    </div>
+                </div>
+
+                <div class="stat-card stat-danger">
+                    <div class="stat-icon">
+                        <i class="fas fa-sign-out-alt"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3 id="totalExits">0</h3>
+                        <p>Salidas Totales</p>
+                    </div>
+                </div>
+
+                <div class="stat-card stat-warning">
+                    <div class="stat-icon">
+                        <i class="fas fa-percentage"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3 id="attendanceRate">0%</h3>
+                        <p>Tasa de Asistencia</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Gráficas -->
+        <div class="charts-grid">
+            <!-- Gráfica de Movimientos por Día -->
+            <div class="section chart-section">
+                <h3><i class="fas fa-chart-line"></i> Movimientos por Día</h3>
+                <canvas id="movementsChart"></canvas>
+            </div>
+
+            <!-- Gráfica por Grado -->
+            <div class="section chart-section">
+                <h3><i class="fas fa-chart-pie"></i> Distribución por Grado</h3>
+                <canvas id="gradeChart"></canvas>
+            </div>
+        </div>
+
+        <!-- Tabla de Asistencia por Grado -->
+        <div class="section">
+            <h2><i class="fas fa-table"></i> Asistencia por Grado</h2>
+            
+            <div class="table-container">
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>Grado</th>
+                            <th>Total Estudiantes</th>
+                            <th>Entradas</th>
+                            <th>Salidas</th>
+                            <th>Promedio Diario</th>
+                            <th>Tasa de Asistencia</th>
+                        </tr>
+                    </thead>
+                    <tbody id="gradeStatsTable">
+                        <tr>
+                            <td colspan="6" class="text-center">
+                                <i class="fas fa-spinner fa-spin"></i>
+                                Cargando datos...
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Actividad Reciente Detallada -->
+        <div class="section">
+            <h2><i class="fas fa-history"></i> Actividad Reciente Detallada</h2>
+            
+            <div class="filters-section">
+                <div class="filter-group">
+                    <label>Tipo:</label>
+                    <select id="typeFilter" onchange="filterActivity()">
+                        <option value="">Todos</option>
+                        <option value="entry">Entradas</option>
+                        <option value="exit">Salidas</option>
+                    </select>
+                </div>
+                
+                <div class="filter-group">
+                    <label>Grado:</label>
+                    <select id="activityGradeFilter" onchange="filterActivity()">
+                        <option value="">Todos</option>
+                        <option value="parvulos">Párvulos</option>
+                        <option value="jardin">Jardín</option>
+                        <option value="pre-jardin">Pre-Jardín</option>
+                        <option value="transicion">Transición</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="table-container">
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>Fecha y Hora</th>
+                            <th>Estudiante</th>
+                            <th>Grado</th>
+                            <th>Tipo</th>
+                            <th>Acudiente</th>
+                            <th>Registrado por</th>
+                        </tr>
+                    </thead>
+                    <tbody id="activityTable">
+                        <tr>
+                            <td colspan="6" class="text-center">
+                                <i class="fas fa-spinner fa-spin"></i>
+                                Cargando actividad...
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="../../js/config.js"></script>
+    <script src="../../js/utils.js"></script>
+    <script src="../../js/auth.js"></script>
+    <script src="../../js/api.js"></script>
+    <script src="../../js/pages/admin/full-reports.js"></script>
+</body>
+</html>

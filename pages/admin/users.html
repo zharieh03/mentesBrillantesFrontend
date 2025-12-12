@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestión de Usuarios - Mentes Brillantes</title>
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Estilos -->
+    <link rel="stylesheet" href="../../css/styles.css">
+    
+    <style>
+        /* ============================================
+           ESTILOS ADICIONALES PARA GESTIÓN DE USUARIOS
+           ============================================ */
+        
+        /* Botón de regreso */
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--color-primary), #764ba2);
+            color: white;
+            border-radius: var(--radius-md);
+            border: none;
+            cursor: pointer;
+            transition: all var(--transition-normal);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .back-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        /* Dashboard container */
+        .dashboard-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: var(--spacing-xl) var(--spacing-md);
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Navbar */
+        .navbar {
+            background: var(--bg-white);
+            padding: var(--spacing-md) var(--spacing-lg);
+            box-shadow: var(--shadow-md);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .navbar-brand {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--color-primary);
+        }
+
+        .navbar-brand i.fa-graduation-cap {
+            font-size: 2rem;
+        }
+
+        .navbar-user {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+            color: var(--text-primary);
+        }
+
+        .navbar-user i {
+            font-size: 1.8rem;
+            color: var(--color-primary);
+        }
+
+        /* Header de sección */
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: var(--spacing-xl);
+            flex-wrap: wrap;
+            gap: var(--spacing-md);
+        }
+
+        .section-header h1 {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--color-primary);
+            margin-bottom: var(--spacing-xs);
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+        }
+
+        .section-header p {
+            color: var(--text-secondary);
+            font-size: 1rem;
+            margin: 0;
+        }
+
+        .section {
+            background: var(--bg-white);
+            border-radius: var(--radius-lg);
+            padding: var(--spacing-lg);
+            box-shadow: var(--shadow-md);
+            margin-bottom: var(--spacing-lg);
+        }
+
+        .table-container {
+            overflow-x: auto;
+        }
+
+        /* Sección de filtros */
+        .filters-section {
+            background: var(--bg-white);
+            padding: var(--spacing-lg);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-md);
+            margin-bottom: var(--spacing-lg);
+            display: flex;
+            gap: var(--spacing-md);
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        /* Caja de búsqueda */
+        .search-box {
+            position: relative;
+            flex: 1;
+            min-width: 250px;
+        }
+
+        .search-box i {
+            position: absolute;
+            left: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-secondary);
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 0.75rem 1rem 0.75rem 3rem;
+            border: 2px solid var(--bg-gray);
+            border-radius: var(--radius-md);
+            font-size: var(--text-base);
+            font-family: var(--font-primary);
+            transition: all var(--transition-normal);
+            background: var(--bg-white);
+        }
+
+        .search-box input:focus {
+            outline: none;
+            border-color: var(--color-primary);
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        /* Grupo de filtros */
+        .filter-group {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-xs);
+        }
+
+        .filter-group label {
+            font-weight: 600;
+            color: var(--text-primary);
+            font-size: var(--text-sm);
+        }
+
+        .filter-group select {
+            padding: 0.75rem 1rem;
+            border: 2px solid var(--bg-gray);
+            border-radius: var(--radius-md);
+            font-size: var(--text-base);
+            font-family: var(--font-primary);
+            transition: all var(--transition-normal);
+            min-width: 150px;
+            appearance: none;
+            background-color: var(--bg-white);
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23333' d='M6 9L1 4h10z'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 0.75rem center;
+            padding-right: 2.5rem;
+        }
+
+        .filter-group select:focus {
+            outline: none;
+            border-color: var(--color-primary);
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        /* Acciones de tabla */
+        td.actions {
+            display: flex;
+            gap: var(--spacing-xs);
+            flex-wrap: nowrap;
+        }
+
+        .btn-sm {
+            width: 36px;
+            height: 36px;
+            padding: 0;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: var(--radius-sm);
+            border: none;
+            cursor: pointer;
+            transition: all var(--transition-normal);
+            font-size: 0.9rem;
+            flex-shrink: 0;
+        }
+
+        .btn-sm:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+        
+        .btn-danger {
+            background: linear-gradient(135deg, var(--color-danger), #c0392b);
+            color: white;
+        }
+
+        /* Badge */
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+            padding: 0.25rem 0.75rem;
+            font-size: var(--text-xs);
+            font-weight: 600;
+            border-radius: 12px;
+            text-transform: uppercase;
+        }
+
+        .badge-success {
+            background: var(--color-success);
+            color: white;
+        }
+
+        .badge-secondary {
+            background: var(--text-secondary);
+            color: white;
+        }
+
+        .badge-danger {
+            background: var(--color-danger);
+            color: white;
+        }
+
+        .badge-info {
+            background: var(--color-info);
+            color: white;
+        }
+
+        .badge-warning {
+            background: var(--color-warning);
+            color: white;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .modal.active {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: var(--spacing-md);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal-content {
+            background: var(--bg-white);
+            border-radius: var(--radius-xl);
+            box-shadow: var(--shadow-xl);
+            max-width: 600px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            animation: slideUp 0.3s ease;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: var(--spacing-lg);
+            border-bottom: 2px solid var(--bg-gray);
+        }
+
+        .modal-header h2 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--color-primary);
+            margin: 0;
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+        }
+
+        .modal-close {
+            width: 40px;
+            height: 40px;
+            border: none;
+            background: var(--bg-gray-light);
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            transition: all var(--transition-normal);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            color: var(--text-secondary);
+        }
+
+        .modal-close:hover {
+            background: var(--color-danger);
+            color: white;
+            transform: rotate(90deg);
+        }
+
+        .modal-content form {
+            padding: var(--spacing-lg);
+        }
+
+        /* Form grid */
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: var(--spacing-md);
+        }
+
+        .form-group.full-width {
+            grid-column: 1 / -1;
+        }
+
+        /* Password input container */
+        .password-input-container {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .password-input-container input {
+            width: 100%;
+            padding-right: 3rem;
+        }
+
+        .password-input-container .toggle-password {
+            position: absolute;
+            right: 0.75rem;
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: var(--text-secondary);
+            padding: 0.5rem;
+            transition: color var(--transition-normal);
+        }
+
+        .password-input-container .toggle-password:hover {
+            color: var(--color-primary);
+        }
+
+        /* Modal actions */
+        .modal-actions {
+            display: flex;
+            gap: var(--spacing-sm);
+            justify-content: flex-end;
+            margin-top: var(--spacing-lg);
+            padding-top: var(--spacing-lg);
+            border-top: 2px solid var(--bg-gray);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                gap: var(--spacing-sm);
+                padding: var(--spacing-sm);
+            }
+
+            .section-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .section-header h1 {
+                font-size: 1.5rem;
+            }
+
+            .filters-section {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .search-box {
+                min-width: 100%;
+            }
+
+            .filter-group {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .filter-group select {
+                width: 100%;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            td.actions {
+                flex-wrap: wrap;
+            }
+
+            .modal-content {
+                max-height: 95vh;
+            }
+
+            .dashboard-container {
+                padding: var(--spacing-md) var(--spacing-sm);
+            }
+        }
+
+        @media (max-width: 480px) {
+            .navbar-brand span:not(.role-badge) {
+                display: none;
+            }
+
+            .btn-sm {
+                width: 32px;
+                height: 32px;
+                font-size: 0.8rem;
+            }
+
+            .modal-header h2 {
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Decoraciones de fondo -->
+    <div class="decoraciones-cielo">
+        <div class="sol-decorativo"></div>
+        <div class="nube-decorativa nube-1"></div>
+        <div class="nube-decorativa nube-2"></div>
+    </div>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="navbar-brand">
+            <button onclick="window.location.href='../../dashboards/admin-dashboard.html'" class="back-btn">
+                <i class="fas fa-arrow-left"></i>
+            </button>
+            <i class="fas fa-graduation-cap"></i>
+            <span>MENTES BRILLANTES</span>
+            <span class="role-badge badge-danger">Administrador</span>
+        </div>
+        <div class="navbar-user">
+            <i class="fas fa-user-circle"></i>
+            <span id="userName">Cargando...</span>
+            <button onclick="logout()" class="btn btn-sm btn-danger">
+                <i class="fas fa-sign-out-alt"></i> Salir
+            </button>
+        </div>
+    </nav>
+
+    <!-- Contenido Principal -->
+    <div class="dashboard-container">
+        <!-- Header -->
+        <div class="section-header">
+            <div>
+                <h1>
+                    <i class="fas fa-user-shield"></i>
+                    Gestión de Usuarios
+                </h1>
+                <p>Administra los usuarios del sistema</p>
+            </div>
+            <button onclick="openCreateUserModal()" class="btn btn-success">
+                <i class="fas fa-user-plus"></i> Crear Usuario
+            </button>
+        </div>
+
+        <!-- Filtros y búsqueda -->
+        <div class="filters-section">
+            <div class="search-box">
+                <i class="fas fa-search"></i>
+                <input 
+                    type="text" 
+                    id="searchInput" 
+                    placeholder="Buscar por nombre o usuario..."
+                    autocomplete="off"
+                >
+            </div>
+
+            <div class="filter-group">
+                <label>Rol:</label>
+                <select id="roleFilter">
+                    <option value="">Todos</option>
+                    <option value="1">Administrador</option>
+                    <option value="2">Docente</option>
+                    <option value="3">Portería</option>
+                </select>
+            </div>
+
+            <div class="filter-group">
+                <label>Estado:</label>
+                <select id="statusFilter">
+                    <option value="">Todos</option>
+                    <option value="active">Activos</option>
+                    <option value="inactive">Inactivos</option>
+                </select>
+            </div>
+
+        </div>
+
+        <!-- Tabla de usuarios -->
+        <div class="section">
+            <div class="table-container">
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>Usuario</th>
+                            <th>Nombre Completo</th>
+                            <th>Email</th>
+                            <th>Rol</th>
+                            <th>Estado</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="usersTable">
+                        <tr>
+                            <td colspan="6" class="text-center">
+                                <i class="fas fa-spinner fa-spin"></i>
+                                Cargando usuarios...
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Crear/Editar Usuario -->
+    <div id="userModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalTitle">
+                    <i class="fas fa-user-plus"></i>
+                    Crear Usuario
+                </h2>
+                <button onclick="closeUserModal()" class="modal-close">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+
+            <form id="userForm" onsubmit="saveUser(event)">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label class="form-label">Usuario *</label>
+                        <input 
+                            type="text" 
+                            id="username" 
+                            class="form-control"
+                            required
+                            placeholder="ej: jperez"
+                        >
+                    </div>
+
+                    <div class="form-group" id="passwordGroup">
+                        <label class="form-label">Contraseña *</label>
+                        <div class="password-input-container">
+                            <input 
+                                type="password" 
+                                id="password"
+                                class="form-control"
+                                required
+                                placeholder="Mínimo 6 caracteres"
+                            >
+                            <button 
+                                type="button" 
+                                class="toggle-password"
+                                onclick="togglePasswordVisibility('password')"
+                            >
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label class="form-label">Nombre Completo *</label>
+                        <input 
+                            type="text" 
+                            id="fullName"
+                            class="form-control"
+                            required
+                            placeholder="ej: Juan Pérez García"
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Email</label>
+                        <input 
+                            type="email" 
+                            id="email"
+                            class="form-control"
+                            placeholder="ej: usuario@mentesbril.edu.co"
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Rol *</label>
+                        <select id="roleId" class="form-control form-select" required>
+                            <option value="">Selecciona un rol</option>
+                            <option value="1">Administrador</option>
+                            <option value="2">Docente</option>
+                            <option value="3">Portería</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="modal-actions">
+                    <button type="button" onclick="closeUserModal()" class="btn btn-secondary">
+                        <i class="fas fa-times"></i> Cancelar
+                    </button>
+                    <button type="submit" class="btn btn-success">
+                        <i class="fas fa-save"></i> Guardar
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal de Confirmación para Reactivar -->
+    <div id="reactivateModal" class="modal">
+        <div class="modal-content" style="max-width: 500px;">
+            <div class="modal-header">
+                <h2>
+                    <i class="fas fa-exclamation-triangle" style="color: #f39c12;"></i>
+                    Usuario Inactivo Encontrado
+                </h2>
+                <button onclick="closeReactivateModal()" class="modal-close">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+
+            <div style="padding: var(--spacing-lg);">
+                <p style="margin-bottom: var(--spacing-md); color: var(--text-primary);">
+                    El usuario <strong id="reactivateUsername"></strong> ya existe pero está <strong>INACTIVO</strong>.
+                </p>
+                
+                <div style="background: var(--bg-gray-light); padding: var(--spacing-md); border-radius: var(--radius-md); margin-bottom: var(--spacing-md);">
+                    <p style="margin: 0; font-size: var(--text-sm); color: var(--text-secondary);">
+                        <strong>Datos actuales:</strong>
+                    </p>
+                    <ul style="margin: var(--spacing-xs) 0 0 var(--spacing-md); font-size: var(--text-sm);">
+                        <li id="reactivateName"></li>
+                        <li id="reactivateRole"></li>
+                    </ul>
+                </div>
+                
+                <p style="margin: 0; color: var(--text-primary);">
+                    ¿Deseas <strong style="color: var(--color-success);">reactivarlo</strong> y actualizar sus datos con la información ingresada?
+                </p>
+
+                <div class="modal-actions">
+                    <button type="button" onclick="closeReactivateModal()" class="btn btn-secondary">
+                        <i class="fas fa-times"></i> Cancelar
+                    </button>
+                    <button type="button" onclick="confirmReactivate()" class="btn btn-success">
+                        <i class="fas fa-check"></i> Reactivar y Actualizar
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="../../js/config.js"></script>
+    <script src="../../js/utils.js"></script>
+    <script src="../../js/auth.js"></script>
+    <script src="../../js/api.js"></script>
+    <script src="../../js/pages/admin/users.js"></script>
+</body>
+</html>
