@@ -112,22 +112,22 @@ const CONFIG = {
         LOGIN: '/index.html',
         
         // Dashboards por rol
-        ADMIN_DASHBOARD: '/frontend/dashboards/admin-dashboard.html',
-        TEACHER_DASHBOARD: '/frontend/dashboards/teacher-dashboard.html',
-        SECURITY_DASHBOARD: '/frontend/dashboards/security-dashboard.html',
+        ADMIN_DASHBOARD: '/dashboards/admin-dashboard.html',
+        TEACHER_DASHBOARD: '/dashboards/teacher-dashboard.html',
+        SECURITY_DASHBOARD: '/dashboards/security-dashboard.html',
         
         // Páginas Admin
-        ADMIN_USERS: '/frontend/pages/admin/users.html',
-        ADMIN_REPORTS: '/frontend/pages/admin/full-reports.html',
+        ADMIN_USERS: '/pages/admin/users.html',
+        ADMIN_REPORTS: '/pages/admin/full-reports.html',
         
         // Páginas Teacher (también accesibles por Admin)
-        TEACHER_STUDENTS: '/frontend/pages/teacher/students.html',
-        TEACHER_MOVEMENTS: '/frontend/pages/teacher/movements.html',
-        TEACHER_REPORTS: '/frontend/pages/teacher/my-reports.html',
+        TEACHER_STUDENTS: '/pages/teacher/students.html',
+        TEACHER_MOVEMENTS: '/pages/teacher/movements.html',
+        TEACHER_REPORTS: '/pages/teacher/my-reports.html',
         
         // Páginas Security (accesibles por todos)
-        SECURITY_REGISTER: '/frontend/pages/security/register.html',
-        SECURITY_STUDENTS: '/frontend/pages/security/student-list.html'
+        SECURITY_REGISTER: '/pages/security/register.html',
+        SECURITY_STUDENTS: '/pages/security/student-list.html'
     },
     
     // Configuración de tablas
