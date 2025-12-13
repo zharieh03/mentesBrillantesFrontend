@@ -109,7 +109,7 @@ const CONFIG = {
     // Páginas del sistema (RUTAS ABSOLUTAS DESDE LA RAÍZ DEL PROYECTO)
     PAGES: {
         // Login (raíz del proyecto)
-        LOGIN: '/frontend/index.html',
+        LOGIN: '/index.html',
         
         // Dashboards por rol
         ADMIN_DASHBOARD: '/frontend/dashboards/admin-dashboard.html',
