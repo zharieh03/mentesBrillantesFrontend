@@ -1,6 +1,4 @@
-// ============================================
 // MANEJO DE AUTENTICACIÓN
-// ============================================
 
 /**
  * Guarda el token y datos del usuario en localStorage

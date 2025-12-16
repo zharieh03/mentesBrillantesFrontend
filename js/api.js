@@ -1,6 +1,4 @@
-// ============================================
 // CLIENTE API - Funciones para llamar al backend
-// ============================================
 
 /**
  * Realiza una petición HTTP al backend
@@ -54,9 +52,7 @@ async function apiRequest(endpoint, options = {}) {
     }
 }
 
-// ============================================
 // ESTUDIANTES
-// ============================================
 
 /**
  * Obtiene todos los estudiantes
@@ -167,9 +163,7 @@ async function deleteStudent(id) {
     });
 }
 
-// ============================================
 // MOVIMIENTOS
-// ============================================
 
 /**
  * Registra una entrada o salida
@@ -231,9 +225,7 @@ async function getStudentStatus(studentId) {
     return await apiRequest(CONFIG.ENDPOINTS.STUDENT_STATUS(studentId));
 }
 
-// ============================================
 // USUARIOS
-// ============================================
 
 /**
  * Obtiene todos los usuarios
@@ -373,9 +365,7 @@ async function changePassword(currentPassword, newPassword) {
     });
 }
 
-// ============================================
 // REPORTES
-// ============================================
 
 /**
  * Obtiene estadísticas del dashboard

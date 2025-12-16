@@ -1,13 +1,9 @@
-// ============================================
 // REGISTRO DE MOVIMIENTOS (ADMIN + TEACHER)
-// ============================================
 
 let selectedStudent = null;
 let searchTimeout = null;
 
-// ============================================
 // INICIALIZACIÓN
-// ============================================
 
 document.addEventListener('DOMContentLoaded', async function() {
     console.log('Inicializando registro de movimientos...');
@@ -67,9 +63,7 @@ function goBack() {
     redirectToDashboard();
 }
 
-// ============================================
 // CONFIGURACIÓN DE BÚSQUEDA
-// ============================================
 
 /**
  * Configura el buscador
@@ -109,9 +103,7 @@ function setupSearch() {
     console.log(' Buscador configurado');
 }
 
-// ============================================
 // FUNCIONES DE BÚSQUEDA
-// ============================================
 
 /**
  * Realiza la búsqueda de estudiantes
@@ -200,9 +192,7 @@ function clearSearch() {
     console.log('Búsqueda limpiada');
 }
 
-// ============================================
 // FUNCIONES DE SELECCIÓN
-// ============================================
 
 /**
  * Selecciona un estudiante
@@ -332,9 +322,7 @@ function clearSelection() {
     console.log('Selección limpiada');
 }
 
-// ============================================
 // FUNCIONES DE REGISTRO
-// ============================================
 
 /**
  * Maneja el submit del formulario de movimiento
@@ -445,9 +433,7 @@ async function handleMovementSubmit(event) {
     }
 }
 
-// ============================================
 // FUNCIONES DE CARGA DE MOVIMIENTOS
-// ============================================
 
 /**
  * Carga los movimientos según fecha

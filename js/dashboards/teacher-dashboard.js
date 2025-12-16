@@ -1,25 +1,25 @@
-// ============================================
-// TEACHER DASHBOARD - LÓGICA
-// ============================================
+// TEACHER DASHBOARD - LÓGICA DE MONITOREO DOCENTE
 
-// Verificar autenticación y permisos al cargar
+// Verifica la autenticación y permisos del usuario cuando se carga el documento
 document.addEventListener('DOMContentLoaded', async function() {
-    // Admin y Teacher pueden acceder
+    // Permite acceso solo a usuarios con rol de administrador o docente
     if (!requireRole([CONFIG.ROLES.ADMIN, CONFIG.ROLES.TEACHER])) return;
     
     await loadTeacherDashboard();
 });
 
 /**
- * Carga todos los datos del dashboard docente
+ * Inicializa y carga todos los componentes del dashboard docente
+ * Muestra información del usuario y ejecuta cargas simultáneas de datos
+ * @returns {Promise<void>}
  */
 async function loadTeacherDashboard() {
     const user = getUser();
     
-    // Mostrar nombre del usuario
+    // Actualiza el elemento de la interfaz con el nombre completo del usuario
     document.getElementById('userName').textContent = user.full_name;
     
-    // Cargar estadísticas y estado de estudiantes
+    // Ejecuta las cargas de estadísticas y estado de estudiantes en paralelo
     await Promise.all([
         loadStatistics(),
         loadStudentsStatus()
@@ -27,7 +27,9 @@ async function loadTeacherDashboard() {
 }
 
 /**
- * Carga las estadísticas del dashboard
+ * Obtiene y actualiza las estadísticas principales del dashboard docente
+ * Consulta total de estudiantes, cantidad dentro de la institución y movimientos diarios
+ * @returns {Promise<void>}
  */
 async function loadStatistics() {
     try {
@@ -36,10 +38,11 @@ async function loadStatistics() {
         if (result.success && result.data) {
             const stats = result.data.data;
             
-            // Actualizar cards
+            // Actualiza los contadores de la interfaz con los datos obtenidos
             document.getElementById('totalStudents').textContent = stats.total_students || 0;
             document.getElementById('studentsInside').textContent = stats.students_inside || 0;
             
+            // Calcula el total de movimientos sumando entradas y salidas del día
             const totalMovements = (stats.today_movements?.entries || 0) + 
                                   (stats.today_movements?.exits || 0);
             document.getElementById('todayMovements').textContent = totalMovements;
@@ -52,13 +55,15 @@ async function loadStatistics() {
 }
 
 /**
- * Carga el estado actual de todos los estudiantes
+ * Carga y muestra el estado actual de todos los estudiantes del sistema
+ * Consulta la lista completa de estudiantes y sus últimos movimientos registrados
+ * @returns {Promise<void>}
  */
 async function loadStudentsStatus() {
     const tbody = document.getElementById('studentsStatusTable');
     
     try {
-        // Obtener todos los estudiantes
+        // Obtiene el listado completo de estudiantes activos en el sistema
         const studentsResult = await getAllStudents();
         
         if (!studentsResult.success || !studentsResult.data) {
@@ -67,6 +72,7 @@ async function loadStudentsStatus() {
         
         const students = studentsResult.data.data || [];
         
+        // Muestra mensaje cuando no hay estudiantes registrados en el sistema
         if (students.length === 0) {
             tbody.innerHTML = `
                 <tr>
@@ -79,21 +85,22 @@ async function loadStudentsStatus() {
             return;
         }
         
-        // Obtener movimientos de hoy
+        // Consulta los movimientos registrados en el día actual
         const movementsResult = await getTodayMovements();
         const movements = movementsResult.success ? 
             (movementsResult.data.data || []) : [];
         
-        // Crear un mapa de último movimiento por estudiante
+        // Crea un mapa para identificar el último movimiento de cada estudiante
         const lastMovements = {};
         movements.forEach(m => {
+            // Asigna el movimiento más reciente para cada estudiante
             if (!lastMovements[m.student_id] || 
                 new Date(m.timestamp) > new Date(lastMovements[m.student_id].timestamp)) {
                 lastMovements[m.student_id] = m;
             }
         });
         
-        // Generar filas de la tabla
+        // Genera las filas de la tabla con información de cada estudiante
         tbody.innerHTML = students.map(student => {
             const lastMovement = lastMovements[student.id];
             const isInside = lastMovement && lastMovement.type === 'entry';
@@ -129,6 +136,7 @@ async function loadStudentsStatus() {
         
     } catch (error) {
         console.error('Error cargando estado de estudiantes:', error);
+        // Muestra mensaje de error en la tabla cuando falla la carga
         tbody.innerHTML = `
             <tr>
                 <td colspan="5" class="text-center text-danger">

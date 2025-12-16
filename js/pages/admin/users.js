@@ -1,7 +1,4 @@
-// ============================================
 // GESTIÓN DE USUARIOS (SOLO ADMIN)
-// ============================================
-
 let allUsers = [];
 let editingUserId = null;
 let reactivateUserData = null; // Para guardar datos durante reactivación

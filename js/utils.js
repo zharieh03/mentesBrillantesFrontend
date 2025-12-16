@@ -1,6 +1,4 @@
-// ============================================
 // UTILIDADES Y FUNCIONES GLOBALES
-// ============================================
 
 /**
  * Muestra una notificación toast

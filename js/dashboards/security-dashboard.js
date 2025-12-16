@@ -1,46 +1,41 @@
-// ============================================
-// SECURITY DASHBOARD - LÓGICA MEJORADA
-// ============================================
+// SECURITY DASHBOARD - LÓGICA DE CONTROL DE ACCESO
 
 let selectedStudent = null;
 let searchTimeout = null;
 
-// ============================================
-// INICIALIZACIÓN
-// ============================================
 
+// Ejecuta la inicialización del dashboard cuando el documento se carga completamente
 document.addEventListener('DOMContentLoaded', async function() {
     console.log('Inicializando dashboard de portería...');
     
-    // Verificar permisos
+    // Verifica que el usuario tenga permisos de administrador, docente o seguridad
     if (!requireRole([CONFIG.ROLES.ADMIN, CONFIG.ROLES.TEACHER, CONFIG.ROLES.SECURITY])) {
         console.error('Sin permisos para acceder');
         return;
     }
     
-    // Cargar dashboard
+    // Ejecuta las funciones de inicialización del dashboard
     await initializeDashboard();
     
-    // Configurar buscador
+    // Configura el sistema de búsqueda de estudiantes
     setupSearch();
     
     console.log('Dashboard inicializado correctamente');
 });
 
-// ============================================
-// FUNCIONES DE INICIALIZACIÓN
-// ============================================
 
 /**
- * Inicializa el dashboard
+ * Inicializa todos los componentes del dashboard de seguridad
+ * Carga datos del usuario y ejecuta funciones de carga en paralelo
+ * @returns {Promise<void>}
  */
 async function initializeDashboard() {
     const user = getUser();
     
-    // Mostrar nombre del usuario
+    // Muestra el nombre del usuario autenticado en la interfaz
     document.getElementById('userName').textContent = user.full_name;
     
-    // Cargar datos iniciales
+    // Ejecuta las cargas de estadísticas y movimientos simultáneamente
     await Promise.all([
         loadStatistics(),
         loadTodayMovements()
@@ -48,33 +43,35 @@ async function initializeDashboard() {
 }
 
 /**
- * Configura el buscador
+ * Configura el sistema de búsqueda con manejo de eventos y debounce
+ * Establece listeners para input y tecla Enter con timeout para optimización
+ * @returns {void}
  */
 function setupSearch() {
     const searchInput = document.getElementById('studentSearch');
     
-    // Evento input (mientras escribe)
+    // Configura el evento input con debounce de 300ms para optimizar búsquedas
     searchInput.addEventListener('input', function(e) {
         const query = e.target.value.trim();
         
-        // Limpiar timeout anterior
+        // Cancela el timeout anterior si existe
         if (searchTimeout) {
             clearTimeout(searchTimeout);
         }
         
-        // Si está vacío, limpiar resultados
+        // Oculta resultados si el campo de búsqueda está vacío
         if (query.length === 0) {
             hideSearchResults();
             return;
         }
         
-        // Buscar después de 300ms sin escribir (debounce)
+        // Programa la búsqueda después de 300ms de inactividad
         searchTimeout = setTimeout(() => {
             performSearch(query);
         }, 300);
     });
     
-    // Evento keypress (Enter)
+    // Configura la búsqueda inmediata al presionar Enter
     searchInput.addEventListener('keypress', function(e) {
         if (e.key === 'Enter') {
             e.preventDefault();
@@ -89,12 +86,11 @@ function setupSearch() {
     console.log('Buscador configurado');
 }
 
-// ============================================
-// FUNCIONES DE ESTADÍSTICAS
-// ============================================
 
 /**
- * Carga las estadísticas del dashboard
+ * Obtiene y actualiza las estadísticas de control de acceso
+ * Consulta estudiantes dentro/fuera y movimientos del día actual
+ * @returns {Promise<void>}
  */
 async function loadStatistics() {
     try {
@@ -105,9 +101,11 @@ async function loadStatistics() {
         if (result.success && result.data) {
             const stats = result.data.data;
             
+            // Actualiza los contadores principales de la interfaz
             document.getElementById('studentsInside').textContent = stats.students_inside || 0;
             document.getElementById('studentsOutside').textContent = stats.students_outside || 0;
             
+            // Calcula y muestra el total de movimientos del día
             const totalMovements = (stats.today_movements?.entries || 0) + 
                                   (stats.today_movements?.exits || 0);
             document.getElementById('todayMovements').textContent = totalMovements;
@@ -124,16 +122,17 @@ async function loadStatistics() {
     }
 }
 
-// ============================================
-// FUNCIONES DE BÚSQUEDA
-// ============================================
 
 /**
- * Realiza la búsqueda de estudiantes
+ * Ejecuta la búsqueda de estudiantes según el criterio proporcionado
+ * Muestra indicador de carga y maneja los resultados obtenidos
+ * @param {string} query - Término de búsqueda ingresado por el usuario
+ * @returns {Promise<void>}
  */
 async function performSearch(query) {
     const resultsDiv = document.getElementById('searchResults');
     
+    // Valida que la búsqueda tenga al menos 2 caracteres
     if (query.length < 2) {
         hideSearchResults();
         return;
@@ -141,7 +140,7 @@ async function performSearch(query) {
     
     console.log('Buscando:', query);
     
-    // Mostrar loading
+    // Muestra indicador de carga durante la búsqueda
     resultsDiv.innerHTML = '<div class="search-result-item text-center"><i class="fas fa-spinner fa-spin"></i> Buscando...</div>';
     resultsDiv.style.display = 'block';
     
@@ -151,6 +150,7 @@ async function performSearch(query) {
         console.log('Resultados de búsqueda:', result);
         
         if (result.success && result.data) {
+            // Filtra solo estudiantes activos para mostrar
             const students = result.data.data || [];
             displaySearchResults(students.filter(s => s.active));
         } else {
@@ -165,16 +165,21 @@ async function performSearch(query) {
 }
 
 /**
- * Muestra los resultados de búsqueda
+ * Renderiza los resultados de búsqueda en la interfaz
+ * Muestra lista de estudiantes encontrados con información básica
+ * @param {Array} students - Lista de estudiantes encontrados en la búsqueda
+ * @returns {void}
  */
 function displaySearchResults(students) {
     const resultsDiv = document.getElementById('searchResults');
     
+    // Muestra mensaje cuando no se encuentran resultados
     if (students.length === 0) {
         resultsDiv.innerHTML = '<div class="search-result-item text-center text-muted">No se encontraron estudiantes</div>';
         return;
     }
     
+    // Genera elementos HTML para cada estudiante encontrado
     resultsDiv.innerHTML = students.map(s => `
         <div class="search-result-item" onclick="selectStudent(${s.id})" style="cursor: pointer;">
             <div class="result-info">
@@ -189,7 +194,8 @@ function displaySearchResults(students) {
 }
 
 /**
- * Oculta los resultados de búsqueda
+ * Oculta el contenedor de resultados de búsqueda y limpia su contenido
+ * @returns {void}
  */
 function hideSearchResults() {
     const resultsDiv = document.getElementById('searchResults');
@@ -198,7 +204,8 @@ function hideSearchResults() {
 }
 
 /**
- * Limpia la búsqueda
+ * Limpia el campo de búsqueda y oculta los resultados mostrados
+ * @returns {void}
  */
 function clearSearch() {
     document.getElementById('studentSearch').value = '';
@@ -206,12 +213,12 @@ function clearSearch() {
     console.log('🧹 Búsqueda limpiada');
 }
 
-// ============================================
-// FUNCIONES DE SELECCIÓN DE ESTUDIANTE
-// ============================================
 
 /**
- * Selecciona un estudiante
+ * Selecciona un estudiante por ID y carga su información completa
+ * Actualiza la variable selectedStudent y muestra los datos en la interfaz
+ * @param {number} studentId - Identificador único del estudiante
+ * @returns {Promise<void>}
  */
 async function selectStudent(studentId) {
     console.log('👤 Seleccionando estudiante ID:', studentId);
@@ -220,12 +227,13 @@ async function selectStudent(studentId) {
         const result = await getStudentById(studentId);
         
         if (result.success && result.data) {
+            // Almacena el estudiante seleccionado para operaciones posteriores
             selectedStudent = result.data.data;
             console.log('Estudiante seleccionado:', selectedStudent);
             
             await displayStudentInfo();
             
-            // Limpiar búsqueda
+            // Limpia el campo de búsqueda después de la selección
             clearSearch();
         } else {
             console.error('Error obteniendo estudiante:', result);
@@ -239,10 +247,12 @@ async function selectStudent(studentId) {
 }
 
 /**
- * Muestra la información del estudiante seleccionado
+ * Muestra la información completa del estudiante seleccionado
+ * Consulta el estado actual y actualiza todos los elementos de la interfaz
+ * @returns {Promise<void>}
  */
 async function displayStudentInfo() {
-    // Obtener estado actual
+    // Consulta el último movimiento para determinar el estado actual
     const statusResult = await getStudentStatus(selectedStudent.id);
     let status = 'Fuera';
     let statusClass = 'badge-secondary';
@@ -255,7 +265,7 @@ async function displayStudentInfo() {
         }
     }
     
-    // Actualizar UI
+    // Actualiza todos los elementos de información del estudiante
     document.getElementById('selectedStudentName').textContent = 
         `${selectedStudent.first_name} ${selectedStudent.last_name}`;
     document.getElementById('selectedStudentCode').textContent = selectedStudent.student_code;
@@ -263,13 +273,13 @@ async function displayStudentInfo() {
     document.getElementById('selectedStudentStatus').innerHTML = 
         `<span class="badge ${statusClass}">${status}</span>`;
     
-    // Limpiar input de acudiente
+    // Limpia el campo de nombre del acudiente para nueva entrada
     document.getElementById('guardianNameInput').value = '';
     
-    // Mostrar sección
+    // Muestra la sección de información del estudiante
     document.getElementById('selectedStudentSection').style.display = 'block';
     
-    // Scroll suave hacia el estudiante seleccionado
+    // Realiza scroll suave hacia la sección del estudiante seleccionado
     document.getElementById('selectedStudentSection').scrollIntoView({ 
         behavior: 'smooth', 
         block: 'nearest' 
@@ -278,19 +288,20 @@ async function displayStudentInfo() {
     console.log(`Mostrando info: ${selectedStudent.first_name} ${selectedStudent.last_name} - Estado: ${status}`);
 }
 
-// ============================================
-// FUNCIONES DE REGISTRO
-// ============================================
 
 /**
- * Registra entrada rápida
+ * Registra una entrada para el estudiante seleccionado
+ * Valida la selección, captura datos del acudiente y envía al servidor
+ * @returns {Promise<void>}
  */
 async function quickRegisterEntry() {
+    // Verifica que exista un estudiante seleccionado
     if (!selectedStudent) {
         showToast('Selecciona un estudiante primero', 'warning');
         return;
     }
     
+    // Obtiene el nombre del acudiente (opcional)
     const guardianName = document.getElementById('guardianNameInput').value.trim() || null;
     
     console.log('Registrando ENTRADA:', {
@@ -309,13 +320,13 @@ async function quickRegisterEntry() {
             console.log('Entrada registrada exitosamente');
             showToast(`Entrada registrada: ${selectedStudent.first_name} ${selectedStudent.last_name}`, 'success');
             
-            // Actualizar datos
+            // Actualiza estadísticas y lista de movimientos
             await Promise.all([
                 loadStatistics(),
                 loadTodayMovements()
             ]);
             
-            // Limpiar selección
+            // Limpia la selección actual del estudiante
             clearSelection();
         } else {
             console.error('Error registrando entrada:', result);
@@ -329,14 +340,18 @@ async function quickRegisterEntry() {
 }
 
 /**
- * Registra salida rápida
+ * Registra una salida para el estudiante seleccionado
+ * Valida la selección, captura datos del acudiente y envía al servidor
+ * @returns {Promise<void>}
  */
 async function quickRegisterExit() {
+    // Verifica que exista un estudiante seleccionado
     if (!selectedStudent) {
         showToast('Selecciona un estudiante primero', 'warning');
         return;
     }
     
+    // Obtiene el nombre del acudiente (opcional)
     const guardianName = document.getElementById('guardianNameInput').value.trim() || null;
     
     console.log('Registrando SALIDA:', {
@@ -355,13 +370,13 @@ async function quickRegisterExit() {
             console.log('Salida registrada exitosamente');
             showToast(`Salida registrada: ${selectedStudent.first_name} ${selectedStudent.last_name}`, 'success');
             
-            // Actualizar datos
+            // Actualiza estadísticas y lista de movimientos
             await Promise.all([
                 loadStatistics(),
                 loadTodayMovements()
             ]);
             
-            // Limpiar selección
+            // Limpia la selección actual del estudiante
             clearSelection();
         } else {
             console.error('Error registrando salida:', result);
@@ -375,7 +390,8 @@ async function quickRegisterExit() {
 }
 
 /**
- * Limpia la selección
+ * Limpia la selección actual del estudiante y oculta la sección de información
+ * @returns {void}
  */
 function clearSelection() {
     selectedStudent = null;
@@ -384,12 +400,10 @@ function clearSelection() {
     console.log('Selección limpiada');
 }
 
-// ============================================
-// FUNCIONES DE MOVIMIENTOS
-// ============================================
-
 /**
- * Carga los movimientos de hoy
+ * Carga y muestra los movimientos registrados en el día actual
+ * Actualiza la tabla con los últimos 15 movimientos del sistema
+ * @returns {Promise<void>}
  */
 async function loadTodayMovements() {
     const tbody = document.getElementById('todayMovementsTable');
@@ -404,6 +418,7 @@ async function loadTodayMovements() {
             
             console.log(`${movements.length} movimientos cargados`);
             
+            // Muestra mensaje cuando no hay movimientos registrados
             if (movements.length === 0) {
                 tbody.innerHTML = `
                     <tr>
@@ -416,9 +431,10 @@ async function loadTodayMovements() {
                 return;
             }
             
-            // Mostrar los últimos 15
+            // Selecciona los últimos 15 movimientos para mostrar en la tabla
             const recent = movements.slice(0, 15);
             
+            // Genera las filas de la tabla con información detallada
             tbody.innerHTML = recent.map(m => `
                 <tr>
                     <td>

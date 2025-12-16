@@ -1,6 +1,4 @@
-// ============================================
 // REPORTES COMPLETOS (SOLO ADMIN)
-// ============================================
 
 let allMovements = [];
 let movementsChart = null;

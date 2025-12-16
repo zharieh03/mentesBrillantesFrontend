@@ -1,6 +1,4 @@
-// ============================================
 // LISTA DE ESTUDIANTES - SOLO LECTURA (SECURITY)
-// ============================================
 
 let allStudents = [];
 

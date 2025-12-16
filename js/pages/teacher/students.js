@@ -1,6 +1,4 @@
-// ============================================
 // GESTIÓN DE ESTUDIANTES (ADMIN + TEACHER)
-// ============================================
 
 let allStudents = [];
 let editingStudentId = null;

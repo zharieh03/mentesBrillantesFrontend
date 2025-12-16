@@ -1,11 +1,9 @@
-// ============================================
 // CONFIGURACIÓN GLOBAL DEL FRONTEND
-// ============================================
 
 const CONFIG = {
     // URL de la API Backend
-    //API_URL: 'http://127.0.0.1:5000/api',
-    API_URL: "https://mentesbrillantesbackend.onrender.com/api",
+    //API_URL: 'http://127.0.0.1:5000/api', //LocalHost
+    API_URL: "https://mentesbrillantesbackend.onrender.com/api", //URL de render
     
     // Endpoints principales
     ENDPOINTS: {

@@ -1,6 +1,4 @@
-// ============================================
 // MIS REPORTES (ADMIN + TEACHER)
-// ============================================
 
 let allMovements = [];
 let attendanceChart = null;
